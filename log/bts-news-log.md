@@ -1,5 +1,9 @@
 # BTS news log
 
+## 2026-11-29 (เที่ยง)
+- Bangkok purple: Siam Paragon/Siam Mit Town lit, BTS Pop-Up Arirang in Bangkok to Dec 13 (StarNews) https://www.starnewskorea.com/en/music/2026/11/27/2026112717283445630
+- Weverse Go app launches Nov 30 for THE CITY ARIRANG Singapore (JoongAng Daily) https://www.koreajoongangdaily.com/entertainment/weverse-to-launch-dedicated-app-for-btss-the-city-project-in-singapore/12987529
+
 ## 2026-11-28 (เที่ยง)
 - Melon Global-K Chart report: BTS No.1 combined 59/143 days, top on Melon/Tencent/Line (Korea Herald) https://www.koreaherald.com/article/10952210
 - Taiwan ARMY 'Sea Turtle Strategy' privacy campaign (Korea Herald) https://www.koreaherald.com/article/10950516
@@ -56,8 +60,4 @@
 - BTS 6 awards at MMA 2026 incl. Artist of the Year + Album of the Year (Korea Herald) https://www.koreaherald.com/article/10937987
 - Jin thanks ARMY on Weverse after MMA wins (StarNews) https://www.starnewskorea.com/en/music/2026/11/16/2026111606581316837
 - Jimin #1 Nov boy group member brand reputation (StarNews) https://www.starnewskorea.com/en/music/2026/11/14/2026111408415390935
-
-## 2026-11-14 (เที่ยง)
-- Jin, j-hope, Jimin reserve training photos on Weverse (Korea Times) https://koreatimes.co.kr/lifestyle/people-events/20261113/from-world-tour-to-military-uniforms-bts-reports-for-reserve-duty
-- "Purple Jakarta" decorations planned ahead of December shows (ANTARA) https://en.antaranews.com/news/442355/jakarta-to-turn-purple-ahead-of-bts-concert-in-december
 
