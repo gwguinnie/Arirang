@@ -518,6 +518,23 @@ window.JINDAY={
 "lng": 100.6219,
 "post": "https://x.com/jinnieslamp/status/2126345760203813283",
 "img": "jinday/jinnieslamp-pinkbean.jpg"
+},
+{
+"name": "🇦🇷 ARGENTINA WILL BE THERE FOR JIN'S BIRTHDAY · Billboard Truck",
+"owner": "@jinstreamsarg",
+"type": "billboard truck",
+"dates": [
+"2026-12-03",
+"2026-12-05",
+"2026-12-06"
+],
+"place": "SAT Market (ตลาด กกท.), near Rajamangala National Stadium",
+"desc": "A truck carrying a banner for Jin over the three concert days — all the love from Argentina 🇦🇷",
+"lat": 13.7606826,
+"lng": 100.6244867,
+"maps": "https://maps.app.goo.gl/Ym4usDbBJ8hePWW39",
+"post": "https://x.com/jinstreamsarg/status/2122012096950943793",
+"img": "jinday/jinstreamsarg-truck.jpg"
 }
 ],
 "hidden": [
