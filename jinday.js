@@ -535,6 +535,24 @@ window.JINDAY={
 "maps": "https://maps.app.goo.gl/Ym4usDbBJ8hePWW39",
 "post": "https://x.com/jinstreamsarg/status/2122012096950943793",
 "img": "jinday/jinstreamsarg-truck.jpg"
+},
+{
+"name": "🎂 JIN DAY PROJECT 🇹🇭 · AD Trucks ×2",
+"owner": "@4ourjin",
+"type": "billboard truck",
+"dates": [
+"2026-12-03",
+"2026-12-05",
+"2026-12-06"
+],
+"time": "14:00–19:00",
+"place": "Around Rajamangala National Stadium (parked at SAT Market / ตลาด กกท.)",
+"desc": "2 AD trucks driving around Rajamangala National Stadium on all three concert days 🚛🚛💨",
+"lat": 13.7597326,
+"lng": 100.6232867,
+"maps": "https://maps.app.goo.gl/Ym4usDbBJ8hePWW39",
+"post": "https://x.com/4ourjin/status/2127040017684173163",
+"img": "jinday/4ourjin-adtruck.jpg"
 }
 ],
 "hidden": [
