@@ -1,5 +1,9 @@
 # BTS news log
 
+## 2026-11-30 (เที่ยง)
+- Jin No.1 PeakDolm Dec birthday vote + Weeekly Pick Chart wk46 (StarNews) https://www.starnewskorea.com/en/music/2026/11/30/2026113006513888088
+- Kaohsiung restaurants' 'Kim Seok-jin Set' long lines (StarNews) https://www.starnewskorea.com/en/music/2026/11/29/2026112911453290932
+
 ## 2026-11-29 (เที่ยง)
 - Bangkok purple: Siam Paragon/Siam Mit Town lit, BTS Pop-Up Arirang in Bangkok to Dec 13 (StarNews) https://www.starnewskorea.com/en/music/2026/11/27/2026112717283445630
 - Weverse Go app launches Nov 30 for THE CITY ARIRANG Singapore (JoongAng Daily) https://www.koreajoongangdaily.com/entertainment/weverse-to-launch-dedicated-app-for-btss-the-city-project-in-singapore/12987529
@@ -55,9 +59,4 @@
 - Jin Chwae-dol 'Angel of Giving' + 'Charity Fairy' (StarNews) https://www.starnewskorea.com/en/music/2026/11/17/2026111707035196351
 - Official ARIRANG photo-spot installation at Kaohsiung World Games Stadium (ETtoday) https://star.ettoday.net/news/3273261
 - V Weverse post after MMA: no Korean year-end award shows due to tour (KpopStarz) https://www.kpopstarz.com/articles/323432/20261116/bts-v-explains-korean-year-end-award-show-absence.htm
-
-## 2026-11-16 (เที่ยง)
-- BTS 6 awards at MMA 2026 incl. Artist of the Year + Album of the Year (Korea Herald) https://www.koreaherald.com/article/10937987
-- Jin thanks ARMY on Weverse after MMA wins (StarNews) https://www.starnewskorea.com/en/music/2026/11/16/2026111606581316837
-- Jimin #1 Nov boy group member brand reputation (StarNews) https://www.starnewskorea.com/en/music/2026/11/14/2026111408415390935
 
