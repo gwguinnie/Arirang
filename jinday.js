@@ -1,5 +1,5 @@
 window.JINDAY={
-"updated": "2026-11-29",
+"updated": "2026-11-30",
 "items": [
 {
 "name": "Seokjin's Birthday Support Ad · MBK Center LED",
@@ -553,6 +553,24 @@ window.JINDAY={
 "maps": "https://maps.app.goo.gl/Ym4usDbBJ8hePWW39",
 "post": "https://x.com/4ourjin/status/2127040017684173163",
 "img": "jinday/4ourjin-adtruck.jpg"
+},
+{
+"name": "🎂🇹🇭 JIN DAY PROJECT · PHOTO WITH JIN",
+"owner": "@stars_sss15",
+"type": "photo zone",
+"dates": [
+"2026-12-03",
+"2026-12-04",
+"2026-12-05",
+"2026-12-06"
+],
+"place": "Sundial Tower (หอนาฬิกาแดด), Rajamangala National Stadium",
+"desc": "A little photo zone — HAPPY 진 DAY letters, Jin standees and a Jin cake. Drop by and take a photo with Jin 😍",
+"lat": 13.7536,
+"lng": 100.6241,
+"maps": "https://maps.app.goo.gl/2Y8CGLrxhGLX7k1g6",
+"post": "https://x.com/stars_sss15/status/2127272365017149595",
+"img": "jinday/stars-photo-with-jin.jpg"
 }
 ],
 "hidden": [
