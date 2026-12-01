@@ -1,5 +1,10 @@
 # BTS news log
 
+## 2026-12-01 (เที่ยง)
+- Billboard 2026 year-end: BTS No.1 Top Duo/Group & Global Excl. US Artists, No.18 Top Artists (StarNews) https://www.starnewskorea.com/en/music/2026/12/01/2026120113391480351
+- Jimin 'Who' 2.6B Spotify streams (StarNews) https://www.starnewskorea.com/en/music/2026/12/01/2026120108110117994
+- Jin birthday: Chinese fans 2,392 screens in 131 cities (StarNews) https://www.starnewskorea.com/en/music/2026/12/01/2026120108154341308
+
 ## 2026-11-30 (เที่ยง)
 - Jin No.1 PeakDolm Dec birthday vote + Weeekly Pick Chart wk46 (StarNews) https://www.starnewskorea.com/en/music/2026/11/30/2026113006513888088
 - Kaohsiung restaurants' 'Kim Seok-jin Set' long lines (StarNews) https://www.starnewskorea.com/en/music/2026/11/29/2026112911453290932
