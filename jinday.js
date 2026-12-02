@@ -1,5 +1,5 @@
 window.JINDAY={
-"updated": "2026-11-30",
+"updated": "2026-12-02",
 "items": [
 {
 "name": "Seokjin's Birthday Support Ad · MBK Center LED",
@@ -571,6 +571,31 @@ window.JINDAY={
 "maps": "https://maps.app.goo.gl/2Y8CGLrxhGLX7k1g6",
 "post": "https://x.com/stars_sss15/status/2127272365017149595",
 "img": "jinday/stars-photo-with-jin.jpg"
+},
+{
+"name": "🚚💨 #HAPPY JIN DAY TRUCK TOUR (รถแห่ซอกจิน)",
+"owner": "@thenativepanda",
+"type": "parade truck",
+"dates": [
+"2026-12-04"
+],
+"time": "11:00–17:00",
+"place": "Siam area — Ratchathewi → Siam → Ratchadamri → Henri Dunant → Chula 42 → Phaya Thai → Chula 9 → Banthat Thong",
+"desc": "Beep beep! The Seokjin parade truck is coming 🎊 Catch it parked at MBK 15:00–16:00 and Lido 16:00–17:00.",
+"locs": [
+{
+"label": "MBK · 15:00–16:00",
+"lat": 13.7447542,
+"lng": 100.529956
+},
+{
+"label": "Lido · 16:00–17:00",
+"lat": 13.74549,
+"lng": 100.53296
+}
+],
+"post": "https://x.com/thenativepanda/status/2127946754918396008",
+"img": "jinday/thenativepanda-truck-tour.jpg"
 }
 ],
 "hidden": [
