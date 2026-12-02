@@ -362,7 +362,7 @@ nav.tabs a.jdtab.on{background:#e87ea3;border-color:#e87ea3;color:#fff}
     <a class="tag" href="#ticket" data-v="ticket">Ticket</a>
     <a class="tag" href="#random" data-v="random">Surprise Song</a>
     <a class="tag jdtab" href="#jinday" data-v="jinday" hidden>JIN DAY 🎂</a>
-    <a class="tag gvtab" href="#giveaway" data-v="giveaway">GIVEAWAY 🎁</a>
+    <a class="tag gvtab" href="#giveaway" data-v="giveaway" hidden>GIVEAWAY 🎁</a>
     <a class="tag thtab" href="#thseats" data-v="thseats" hidden>hoheehohehohehohiw 🇹🇭</a>
   </nav>
 
@@ -1191,13 +1191,14 @@ window.THS_OK=false;
   if(loc!=='TH')return;window.THS_OK=true;document.querySelector('nav.tabs a.thtab').hidden=false;if(location.hash==='#thseats')route()})();
 
 /* ---------- router ---------- */
-const VIEWS_OK=['tour','songs','news','ticket','random','jinday','giveaway','thseats'];
+const GIVEAWAY_ON=false; // set true to show the GIVEAWAY tab again
+const VIEWS_OK=['tour','songs','news','ticket','random','jinday',...(GIVEAWAY_ON?['giveaway']:[]),'thseats'];
 function route(){const h=location.hash.slice(1);const v=VIEWS_OK.includes(h)&&!(h==='jinday'&&!jdItems().length)&&!(h==='thseats'&&!window.THS_OK)?h:'tour';
   document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
   document.querySelectorAll('nav.tabs a').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
   if(v==='tour'&&window._mapApply)setTimeout(window._mapApply,0);if(v==='thseats')thsOpen();}
 window.addEventListener('hashchange',()=>{route();gc('tab-'+(VIEWS_OK.includes(location.hash.slice(1))?location.hash.slice(1):'tour'))});
-renderHero();renderStops();renderSongStats();renderAlbums();renderNews();initTicket();initRandom();renderJinDay();document.getElementById('gvbox')?.addEventListener('click',e=>{const a=e.target.closest('a[data-gv]');if(a)gc('giveaway-'+a.dataset.gv)});route();{const h=location.hash.slice(1);if(h&&h!=='tour'&&VIEWS_OK.includes(h))gcLater('tab-'+h)}
+renderHero();renderStops();renderSongStats();renderAlbums();renderNews();initTicket();initRandom();if(GIVEAWAY_ON)document.querySelector('a.gvtab').hidden=false;renderJinDay();document.getElementById('gvbox')?.addEventListener('click',e=>{const a=e.target.closest('a[data-gv]');if(a)gc('giveaway-'+a.dataset.gv)});route();{const h=location.hash.slice(1);if(h&&h!=='tour'&&VIEWS_OK.includes(h))gcLater('tab-'+h)}
   {const b=document.getElementById('jdshow');if(b)b.onclick=()=>{document.getElementById('jdgate').style.display='none';const m=document.getElementById('jdmsg');m.style.display='';gc('jinday-show-map');jdLoad()}}renderMap();
 })();
 
