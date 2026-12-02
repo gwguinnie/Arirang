@@ -1,5 +1,5 @@
 window.JINDAY={
-"updated": "2026-12-02",
+"updated": "2026-12-03",
 "items": [
 {
 "name": "Seokjin's Birthday Support Ad · MBK Center LED",
@@ -596,6 +596,38 @@ window.JINDAY={
 ],
 "post": "https://x.com/thenativepanda/status/2127946754918396008",
 "img": "jinday/thenativepanda-truck-tour.jpg"
+},
+{
+"name": "JIN's MapleStory｜Birthday Party Quest 10th · EM District 16 LED Screens",
+"owner": "@chinajinbar",
+"type": "LED screens",
+"dates": [
+"2026-12-03",
+"2026-12-04",
+"2026-12-05"
+],
+"time": "07:30–22:00",
+"place": "EM District — Emsphere · Emporium · EmQuartier (BTS Phrom Phong)",
+"desc": "16 LED screens across 3 iconic shopping malls — 400,000 daily visitors, 600,000 daily impressions. 15 sec per play, 8 plays an hour.",
+"locs": [
+{
+"label": "Emsphere",
+"lat": 13.72975,
+"lng": 100.56715
+},
+{
+"label": "Emporium",
+"lat": 13.73065,
+"lng": 100.56975
+},
+{
+"label": "EmQuartier",
+"lat": 13.73185,
+"lng": 100.5696
+}
+],
+"post": "https://x.com/chinajinbar/status/2128201223170040276",
+"img": "jinday/chinajinbar-em-district.jpg"
 }
 ],
 "hidden": [
