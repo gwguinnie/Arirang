@@ -1,5 +1,10 @@
 # BTS news log
 
+## 2026-12-02 (เที่ยง)
+- 7 members depart Incheon for Bangkok, Dec 2 (StarNews) https://www.starnewskorea.com/en/music/2026/12/02/2026120210452530745
+- Billboard: tour video diary, JK & RM backstage birthdays (Billboard) https://www.billboard.com/music/music-news/bts-jung-kook-rm-birthdays-backstage-1236391870/
+- V 'nice' -> Kaohsiung bakery order rush, NT$500,000 donation (StarNews) https://www.starnewskorea.com/en/star/2026/12/01/2026120108213025976
+
 ## 2026-12-01 (เที่ยง)
 - Billboard 2026 year-end: BTS No.1 Top Duo/Group & Global Excl. US Artists, No.18 Top Artists (StarNews) https://www.starnewskorea.com/en/music/2026/12/01/2026120113391480351
 - Jimin 'Who' 2.6B Spotify streams (StarNews) https://www.starnewskorea.com/en/music/2026/12/01/2026120108110117994
@@ -59,9 +64,4 @@
 ## 2026-11-18 (เที่ยง)
 - Jin, j-hope, Jimin, V, Jung Kook depart Gimpo for Kaohsiung (StarNews) https://starnewskorea.com/en/music/2026/11/18/2026111813375551884
 - RM new hairstyle Instagram post, trends on X (Billboard) https://www.billboard.com/music/music-news/bts-rm-changes-hair-trending-x-1236384178/
-
-## 2026-11-17 (เที่ยง)
-- Jin Chwae-dol 'Angel of Giving' + 'Charity Fairy' (StarNews) https://www.starnewskorea.com/en/music/2026/11/17/2026111707035196351
-- Official ARIRANG photo-spot installation at Kaohsiung World Games Stadium (ETtoday) https://star.ettoday.net/news/3273261
-- V Weverse post after MMA: no Korean year-end award shows due to tour (KpopStarz) https://www.kpopstarz.com/articles/323432/20261116/bts-v-explains-korean-year-end-award-show-absence.htm
 
