@@ -660,6 +660,28 @@ window.JINDAY={
 "lng": 100.6213,
 "post": "https://x.com/chinajinbar/status/2128194403454066723",
 "img": "jinday/chinajinbar-gift-giveaway.jpg"
+},
+{
+"name": "🎂 HAPPY JIN 2026 Birthday Project · MBK MEGA LED",
+"owner": "@happy_jin_happy",
+"type": "LED screen",
+"dates": [
+"2026-12-02",
+"2026-12-03",
+"2026-12-04",
+"2026-12-05",
+"2026-12-06",
+"2026-12-07",
+"2026-12-08"
+],
+"time": "06:00–24:00",
+"place": "MBK Center (BTS National Stadium, Exit 4)",
+"desc": "Jin's birthday video on the MBK MEGA LED — 54 plays a day ❣️",
+"lat": 13.744954199999999,
+"lng": 100.530156,
+"maps": "https://maps.app.goo.gl/81BoCUdFvZrt3WNs7",
+"post": "https://x.com/happy_jin_happy/status/2128097180305310155",
+"img": "jinday/happyjinhappy-mbk-mega-led.jpg"
 }
 ],
 "hidden": [
