@@ -38,8 +38,8 @@ window.JINDAY={
 "maps": "https://maps.app.goo.gl/Ym4usDbBJ8hePWW39"
 },
 {
-"name": "JIN's Maple Story · Giant Outdoor Billboard",
-"owner": "@jin_fantree × @ChinaJinBar × @hourjinnie",
+"name": "JIN's MapleStory｜Birthday Party Quest 5th · 30m Giant Billboard",
+"owner": "@jin_fantree × China Jin Bar × @hourjinnie",
 "type": "billboard",
 "dates": [
 "2026-11-23",
@@ -62,8 +62,8 @@ window.JINDAY={
 "desc": "A massive 30m × 12.5m outdoor billboard.",
 "lat": 13.7600826,
 "lng": 100.6232867,
-"post": "https://x.com/jin_fantree/status/2124775408050766149",
-"img": "jinday/jinfantree-maplestory5.jpg",
+"post": "https://x.com/chinajinbar/status/2128203756286394634",
+"img": "jinday/chinajinbar-giant-billboard.jpg",
 "maps": "https://maps.app.goo.gl/Ym4usDbBJ8hePWW39"
 },
 {
@@ -646,6 +646,20 @@ window.JINDAY={
 "desc": "50 tuk-tuks with LED screens driving all over Bangkok — spot one and snap a photo! 🛺",
 "post": "https://x.com/chinajinbar/status/2128193905984405916",
 "img": "jinday/chinajinbar-tuktuk.jpg"
+},
+{
+"name": "JIN's MapleStory｜Birthday Party Quest 8th · Bangkok Birthday Gift Giveaway",
+"owner": "@chinajinbar",
+"type": "free gift",
+"dates": [
+"2026-12-05"
+],
+"place": "Rajamangala National Stadium",
+"desc": "50 birthday gift sets to give away 🎁 The exact pickup time and spot will be announced one day before.",
+"lat": 13.7553,
+"lng": 100.6213,
+"post": "https://x.com/chinajinbar/status/2128194403454066723",
+"img": "jinday/chinajinbar-gift-giveaway.jpg"
 }
 ],
 "hidden": [
