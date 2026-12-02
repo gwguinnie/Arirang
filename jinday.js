@@ -628,6 +628,24 @@ window.JINDAY={
 ],
 "post": "https://x.com/chinajinbar/status/2128201223170040276",
 "img": "jinday/chinajinbar-em-district.jpg"
+},
+{
+"name": "JIN's MapleStory｜Birthday Party Quest 6th · Bangkok Tuk-Tuk Birthday Project",
+"owner": "RUNJIN_EP1204 × @ALittleBraver92",
+"type": "tuk-tuk LED ads",
+"dates": [
+"2026-12-01",
+"2026-12-02",
+"2026-12-03",
+"2026-12-04",
+"2026-12-05",
+"2026-12-06",
+"2026-12-07"
+],
+"place": "Across Bangkok",
+"desc": "50 tuk-tuks with LED screens driving all over Bangkok — spot one and snap a photo! 🛺",
+"post": "https://x.com/chinajinbar/status/2128193905984405916",
+"img": "jinday/chinajinbar-tuktuk.jpg"
 }
 ],
 "hidden": [
