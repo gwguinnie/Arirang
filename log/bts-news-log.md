@@ -1,5 +1,8 @@
 # BTS news log
 
+## 2026-12-03 (เที่ยง)
+- Jin birthday ads across Bangkok: 30m billboard near Rajamangala, MBK, EM Sphere (StarNews) https://www.starnewskorea.com/en/music/2026/12/03/2026120307405740023
+
 ## 2026-12-02 (เที่ยง)
 - 7 members depart Incheon for Bangkok, Dec 2 (StarNews) https://www.starnewskorea.com/en/music/2026/12/02/2026120210452530745
 - Billboard: tour video diary, JK & RM backstage birthdays (Billboard) https://www.billboard.com/music/music-news/bts-jung-kook-rm-birthdays-backstage-1236391870/
@@ -57,11 +60,4 @@
 - Billboard JAPAN: BTS first overseas artist 10B cumulative streams in Japan (StarNews) https://www.starnewskorea.com/en/music/2026/11/20/2026112013285674869
 - Jin tops Idol Pick weekly male vote, 5th straight week, 77th No.1 (StarNews) https://www.starnewskorea.com/en/music/2026/11/20/2026112008193373359
 - Members visit Kaohsiung Liuhe Night Market, win pig doll (StarNews) https://starnewskorea.com/es/music/2026/11/19/2026111916590156428
-
-## 2026-11-19 (เที่ยง)
-- Kaohsiung purple city: landmarks lit, ARMY traffic lights, 613 Shuttle (StarNews) https://www.starnewskorea.com/en/music/2026/11/18/2026111817411678917
-
-## 2026-11-18 (เที่ยง)
-- Jin, j-hope, Jimin, V, Jung Kook depart Gimpo for Kaohsiung (StarNews) https://starnewskorea.com/en/music/2026/11/18/2026111813375551884
-- RM new hairstyle Instagram post, trends on X (Billboard) https://www.billboard.com/music/music-news/bts-rm-changes-hair-trending-x-1236384178/
 
