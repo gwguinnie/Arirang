@@ -1,6 +1,6 @@
 /* ARIRANG World Tour Tracker data. Edit the JSON below; keep it valid JSON. */
 window.TOUR={
- "updated": "2026-12-04",
+ "updated": "2026-12-06",
  "source_note": "Tour: Wikipedia/Live Nation. Surprise songs: btsboy.com, Wikipedia, Forbes.",
  "legs": [
   "Opening · Korea & Japan",
@@ -742,6 +742,11 @@ window.TOUR={
   "2026-12-03": [
    "Outro: Love Is Not Over",
    "Boyz with Fun"
+  ],
+  "2026-12-05": [
+   "Pied Piper",
+   "Whalien 52",
+   "Anpanman"
   ]
  },
  "mainset": [
