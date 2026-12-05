@@ -1,5 +1,8 @@
 # BTS news log
 
+## 2026-12-05 (เที่ยง)
+- Jin birthday donation 300M won to 3 hospitals (Korea Herald) https://www.koreaherald.com/article/10959214
+
 ## 2026-12-04 (เที่ยง)
 - ARIRANG tour all-time top 10 grossing, $755.8M / 3.8M tickets (Korea Herald) https://koreaherald.com/article/10959254
 - Jin 34th birthday at Bangkok show, SUGA tiara (GMA News) https://www.gmanetwork.com/news/showbiz/showbizabroad/1011636/jin-of-bts-celebrates-34th-birthday-at-bangkok-show/story/
