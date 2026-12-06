@@ -747,6 +747,10 @@ window.TOUR={
    "Pied Piper",
    "Whalien 52",
    "Anpanman"
+  ],
+  "2026-12-06": [
+   "24/7=Heaven",
+   "So What"
   ]
  },
  "mainset": [
