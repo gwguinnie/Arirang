@@ -1384,7 +1384,7 @@ function ppInit(){if(ppReady)return;ppB=ppStoreGet();if(!ppB||!Array.isArray(ppB
 window.ppOpen=()=>{ppInit();ppRender()};
 
 const GIVEAWAY_ON=false; // set true to show the GIVEAWAY tab again
-const JINDAY_ON=false; // set true to show the JIN DAY tab again
+const JINDAY_ON=true; // set true to show the JIN DAY tab again
 const THS_ON=false; // set true to show the TH SEATS tab again
 const VIEWS_OK=['tour','songs','news','ticket','random',...(JINDAY_ON?['jinday']:[]),...(GIVEAWAY_ON?['giveaway']:[]),...(THS_ON?['thseats']:[]),'passport'];
 function route(){const h=location.hash.slice(1);const v=VIEWS_OK.includes(h)&&!(h==='jinday'&&!jdItems().length)&&!(h==='thseats'&&!window.THS_OK)?h:'tour';
