@@ -1,5 +1,10 @@
 # BTS news log
 
+## 2026-12-07 (เที่ยง)
+- Lisa at BTS Bangkok show, photo w/ Jung Kook & j-hope (StarNews) https://www.starnewskorea.com/en/star/2026/12/07/2026120707171141235
+- AAA 2026 Best Artist (singer), BIGHIT Kim Hyeon-jung Best Producer (StarNews) https://www.starnewskorea.com/en/music/2026/12/06/2026120617355498556
+- Spotify Wrapped 2026: BTS No.5 artist, ARIRANG No.2 album, Swim No.5 song (Korea Herald) https://www.koreaherald.com/article/10958031
+
 ## 2026-12-05 (เที่ยง)
 - Jin birthday donation 300M won to 3 hospitals (Korea Herald) https://www.koreaherald.com/article/10959214
 
@@ -50,16 +55,4 @@
 - Jin No.1 MyOnePick October Charity Star (StarNews) https://www.starnewskorea.com/en/music/2026/11/24/2026112408302836086
 - Jin, V, Jung Kook 'human tripod' at final Kaohsiung show (StarNews) https://starnewskorea.com/en/music/2026/11/23/2026112316240974703
 - Jung Kook Kaohsiung vlog 41M views <26h, Kaohsiung mayor comment (StarNews) https://www.starnewskorea.com/en/music/2026/11/23/2026112307090410578
-
-## 2026-11-23 (เที่ยง)
-- BTS 7 members arrive Incheon Nov 23 after Kaohsiung shows (StarNews) https://www.starnewskorea.com/en/music/2026/11/23/2026112303250248855
-- Jimin Weverse letter after MAMA wins, 'deserve to be loved' (StarNews) https://www.starnewskorea.com/en/music/2026/11/22/2026112207410285179
-
-## 2026-11-22 (เที่ยง)
-- MAMA 2026 Day 2: BTS Album of the Year (ARIRANG) + j-hope ft. SPAGHETTI Best Collaboration (Koreaboo) https://www.koreaboo.com/news/winners-2026-mamas-day-two/
-- Jung Kook Kaohsiung Threads video, Tsai Ing-wen Korean comment (Sports Kyunghyang) https://sports.khan.co.kr/en/article/202611221221007/
-
-## 2026-11-21 (เที่ยง)
-- MAMA 2026 Osaka: BTS Artist of the Year daesang + Best Male Group + Fans' Choice Top 10 (StarNews) https://starnewskorea.com/en/broadcast-show/2026/11/20/2026112022395713245
-- Jin No.1 Idol Champ x Forbes Korea 'perfect chemistry with anyone' poll, 51.84% (StarNews) https://starnewskorea.com/en/music/2026/11/21/2026112108004385575
 
