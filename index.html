@@ -340,6 +340,35 @@ nav.tabs a.jdtab.on{background:#e87ea3;border-color:#e87ea3;color:#fff}
   .sheet{left:50%;right:auto;width:560px;margin-left:-280px;bottom:auto;top:50%;transform:translateY(-46%) scale(.97);opacity:0;pointer-events:none;transition:.2s}
   .open .sheet{transform:translateY(-50%);opacity:1;pointer-events:auto;visibility:visible}
 }
+/* ARMY PASSPORT */
+nav.tabs a.pptab{border-color:#ee1d3e;color:#ee1d3e}nav.tabs a.pptab.on{background:#ee1d3e;border-color:#ee1d3e;color:#fff}
+.ppwrap{display:grid;gap:16px;max-width:460px;margin:0 auto}
+.ppbody{padding:12px}
+.ppmode{font:400 10px var(--mono);padding:2px 7px;border-radius:4px;margin-left:6px;background:#fff;color:#111}.ppmode:empty{display:none}.ppmode.e{background:#ffd23f}
+.ppbook{position:relative;width:100%;aspect-ratio:88/125;border-radius:12px;overflow:hidden;background:#f8f6f1 center/100% 100% no-repeat;box-shadow:inset 0 0 0 1px #ddd;container-type:inline-size;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ppbook.edit{touch-action:none}
+.ppbook.cov{box-shadow:none}.ppcov{width:100%;height:100%;display:block}
+.ppst{position:absolute;width:36cqw;transform-origin:50% 50%}
+.ppst img{width:100%;display:block;mix-blend-mode:multiply;opacity:.92;pointer-events:none}
+.ppst .d{font:400 3.2cqw/1.3 var(--mono);text-align:center;letter-spacing:.17cqw;margin-top:-.6cqw;color:#1d1d1d;white-space:nowrap}
+.ppst.ed{outline:1.5px dashed #999;outline-offset:3px;border-radius:8px;cursor:grab}
+.ppst.sel{outline:2px dashed #111;outline-offset:4px;border-radius:8px;cursor:grab;background:rgba(238,29,62,.05);z-index:2}
+.ppst.sel:after{content:'DRAG ME';position:absolute;top:-22px;left:50%;transform:translateX(-50%);font:400 9px var(--mono);background:#111;color:#fff;padding:2px 6px;border-radius:4px}
+.ppempty{position:absolute;left:0;right:0;top:50%;text-align:center;font:400 12px var(--mono);color:#b2a998}
+.pptools{display:flex;gap:6px;justify-content:center;margin:10px 0 0}
+.ppb{border:2px solid #111;border-radius:8px;padding:6px 10px;background:#fff;font:400 12px var(--mono);color:#111;cursor:pointer}.ppb.r{background:#ee1d3e;color:#fff;border-color:#ee1d3e}.ppb:disabled{opacity:.3;cursor:default}
+.ppnav{display:flex;align-items:center;justify-content:space-between;margin:10px 0 2px}.ppnav b{font:700 18px var(--cond)}
+.ppbig{box-sizing:border-box;display:block;width:100%;margin-top:10px;border:2.5px solid #111;border-radius:10px;background:#ee1d3e;color:#fff;font:700 19px var(--cond);padding:9px;text-align:center;box-shadow:3px 3px 0 #111;cursor:pointer}.ppbig.k{background:#111}.ppbig.w{background:#fff;color:#111}.ppbig:disabled{opacity:.4;box-shadow:none;cursor:default}
+.pphr{border:0;border-top:1.5px dashed #bbb;margin:14px 0}
+.pplab{display:block;font:400 11px var(--mono);letter-spacing:.06em;margin:10px 0 5px}
+.ppsel{width:100%;padding:9px;border:2.5px solid #111;border-radius:10px;font:600 14px var(--sans);background:#fff;color:#111}
+.ppchips{display:flex;flex-wrap:wrap;gap:6px}.ppchip{border:2px solid #111;border-radius:999px;padding:5px 10px;font:400 12px var(--mono);background:#fff;color:#111;cursor:pointer}.ppchip.on{background:#ee1d3e;border-color:#ee1d3e;color:#fff}
+.ppnote{font:400 10.5px/1.5 var(--mono);color:#666;margin-top:6px}.ppnote:empty{display:none}
+.ppfmt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ppopt{border:2.5px solid #ddd;border-radius:10px;padding:9px;display:flex;flex-direction:column;gap:2px;background:#fff;text-align:left;cursor:pointer;color:#111}.ppopt b{font:700 18px var(--cond)}.ppopt small{font:400 10px var(--mono);color:#666}.ppopt.on{border-color:#111;background:#ffe9ec;box-shadow:3px 3px 0 #111}
+.pplist{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.pplist div{border:1.5px dashed #999;border-radius:8px;padding:4px 8px;font:400 11px var(--mono)}
+.ppid{display:flex;gap:6px;align-items:center}.ppid code{flex:1;border:2.5px dashed #111;border-radius:10px;padding:9px;font:700 22px var(--cond);letter-spacing:.12em;text-align:center;background:#fff8f9}
+.ppid input{flex:1;min-width:0;border:2.5px solid #111;border-radius:10px;padding:9px;font:400 15px var(--mono)}
+@media(max-width:560px){nav.tabs a.pptab{flex:1 1 100%}}
 </style>
 <script data-goatcounter="https://gwguinnie.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -363,6 +392,7 @@ nav.tabs a.jdtab.on{background:#e87ea3;border-color:#e87ea3;color:#fff}
     <a class="tag" href="#random" data-v="random">Surprise Song</a>
     <a class="tag jdtab" href="#jinday" data-v="jinday" hidden>JIN DAY 🎂</a>
     <a class="tag gvtab" href="#giveaway" data-v="giveaway" hidden>GIVEAWAY 🎁</a>
+    <a class="tag pptab" href="#passport" data-v="passport">ARMY PASSPORT</a>
     <a class="tag thtab" href="#thseats" data-v="thseats" hidden>hoheehohehohehohiw 🇹🇭</a>
   </nav>
 
@@ -440,6 +470,35 @@ nav.tabs a.jdtab.on{background:#e87ea3;border-color:#e87ea3;color:#fff}
       <div class="jdhead"><span class="jdtape">ONLINE GIVEAWAY 🎁</span><h2>Souvenir Notes</h2><div class="jdsub">BTS WORLD TOUR 'ARIRANG' IN BANGKOK · 4 designs<br>Feel free to download and print ka 💜</div></div>
       <div class="gvgrid"><figure class="gvn"><img src="jinday/giveaway/thumb-bts-bangkok.jpg" alt="BTS · ARIRANG BANGKOK souvenir note" loading="lazy"><figcaption><span>BTS · ARIRANG BANGKOK</span><a class="jdbtn p" href="jinday/giveaway/bts-bangkok.jpg" download="ARIRANG-BKK-bts-bangkok.jpg" target="_blank" rel="noopener" data-gv="bts-bangkok">⬇ Download</a></figcaption></figure><figure class="gvn"><img src="jinday/giveaway/thumb-jin-1.jpg" alt="HBD JIN · 01 souvenir note" loading="lazy"><figcaption><span>HBD JIN · 01</span><a class="jdbtn p" href="jinday/giveaway/jin-1.jpg" download="ARIRANG-BKK-jin-1.jpg" target="_blank" rel="noopener" data-gv="jin-1">⬇ Download</a></figcaption></figure><figure class="gvn"><img src="jinday/giveaway/thumb-jin-2.jpg" alt="HBD JIN · 02 souvenir note" loading="lazy"><figcaption><span>HBD JIN · 02</span><a class="jdbtn p" href="jinday/giveaway/jin-2.jpg" download="ARIRANG-BKK-jin-2.jpg" target="_blank" rel="noopener" data-gv="jin-2">⬇ Download</a></figcaption></figure><figure class="gvn"><img src="jinday/giveaway/thumb-jin-3.jpg" alt="HBD JIN · 03 souvenir note" loading="lazy"><figcaption><span>HBD JIN · 03</span><a class="jdbtn p" href="jinday/giveaway/jin-3.jpg" download="ARIRANG-BKK-jin-3.jpg" target="_blank" rel="noopener" data-gv="jin-3">⬇ Download</a></figcaption></figure></div>
       <div class="jdfoot">fan-made souvenir — not real money ♡ by @guinislistening</div>
+    </div>
+  </section>
+  <section class="view" id="v-passport">
+    <div class="ppwrap">
+    <div class="win"><div class="bar"><span>army_passport.exe <b class="ppmode" id="ppMode"></b></span><span class="btns"><i>–</i><i>▢</i><i class="x">×</i></span></div>
+      <div class="body ppbody">
+        <div class="ppbook" id="ppBook"></div>
+        <div class="pptools" id="ppTools" hidden><button type="button" class="ppb" id="ppRL" aria-label="Rotate left">↺</button><button type="button" class="ppb" id="ppRR" aria-label="Rotate right">↻</button><button type="button" class="ppb" id="ppDel">✕ REMOVE</button><button type="button" class="ppb r" id="ppDone">✓ DONE</button></div>
+        <div class="ppnav"><button type="button" class="ppb" id="ppPrev">‹ PREV</button><b id="ppPg">COVER</b><button type="button" class="ppb" id="ppNext">OPEN ›</button></div>
+        <button type="button" class="ppbig w" id="ppEditBtn" hidden>✎ EDIT THIS PAGE</button>
+        <div id="ppForm" hidden><hr class="pphr">
+          <label class="pplab" for="ppCity">1 · CITY</label><select id="ppCity" class="ppsel"></select>
+          <div class="pplab">2 · DATE(S) — pick every show you went to</div><div class="ppchips" id="ppDates"></div>
+          <button type="button" class="ppbig" id="ppAdd" disabled>+ ADD STAMP TO THIS PAGE</button>
+          <div class="ppnote">only shows that already happened are listed · tap a stamp to select · drag to move · ✓ DONE saves this page — tap ✎ EDIT anytime to change it again</div></div>
+        <div class="ppnote" id="ppMsg"></div>
+      </div></div>
+    <div class="win"><div class="bar"><span>save_passport.exe</span><span class="btns"><i>–</i><i>▢</i><i class="x">×</i></span></div>
+      <div class="body ppbody">
+        <div class="pplab">SAVE AS</div>
+        <div class="ppfmt" id="ppFmt"><button type="button" class="ppopt on" data-f="img"><b>🖼 IMAGES</b><small>one image per open spread</small></button><button type="button" class="ppopt" data-f="pdf"><b>📄 PDF</b><small>whole book in one file</small></button></div>
+        <div class="pplist" id="ppList"></div>
+        <button type="button" class="ppbig k" id="ppSaveBtn">⬇ SAVE</button>
+        <div id="ppCloud" hidden><hr class="pphr">
+          <div class="pplab">YOUR PASSPORT ID</div><div class="ppid"><code id="ppId"></code><button type="button" class="ppb" id="ppCopy">COPY</button></div>
+          <div class="pplab">CONTINUE WITH AN ID</div><div class="ppid"><input id="ppIdIn" placeholder="ARMY-XXXXXX" autocomplete="off" autocapitalize="characters"><button type="button" class="ppb r" id="ppOpen">OPEN</button></div>
+          <div class="ppnote">keep your ID — open it on any phone to keep stamping</div></div>
+        <div class="ppnote" id="ppLocal">your passport is saved on this phone & browser</div>
+      </div></div>
     </div>
   </section>
   <section class="view ths locked" id="v-thseats">
@@ -968,7 +1027,7 @@ const jdDates=p=>{const d=p.dates||[];if(!d.length)return'Dates TBC'+(p.time?' �
 const jdShow=p=>jdF==='all'||(p.dates||[]).includes(jdF);
 function renderJinDay(){
   const it=jdItems();if(!it.length)return;
-  document.querySelector('nav.tabs a.jdtab').hidden=false;
+  if(JINDAY_ON)document.querySelector('nav.tabs a.jdtab').hidden=false;
   document.getElementById('jdsub').textContent=`birthday projects in Bangkok · ${it.length} project${it.length>1?'s':''}`;
   const ds=[...new Set(it.flatMap(p=>p.dates||[]))].filter(d=>d>='2026-12-03'&&d<='2026-12-06').sort();
   const ch=document.getElementById('jdchips');
@@ -1188,15 +1247,147 @@ window.THS_OK=false;
   let loc='';const ctl=new AbortController();setTimeout(()=>ctl.abort(),5000);
   try{const t=await (await fetch('https://1.1.1.1/cdn-cgi/trace',{signal:ctl.signal})).text();loc=(t.match(/loc=(\w+)/)||[])[1]||''}catch(e){}
   if(!loc){try{loc=(await (await fetch('https://ipapi.co/country/')).text()).trim()}catch(e){}}
-  if(loc!=='TH')return;window.THS_OK=true;document.querySelector('nav.tabs a.thtab').hidden=false;if(location.hash==='#thseats')route()})();
+  if(loc!=='TH')return;window.THS_OK=true;if(THS_ON)document.querySelector('nav.tabs a.thtab').hidden=false;if(location.hash==='#thseats')route()})();
 
 /* ---------- router ---------- */
+/* ===== ARMY PASSPORT ===== */
+// Cross-device sync: fill these in once the Google Form/Sheet exists, then the ID box appears.
+const PP_CLOUD=null; // {form:'https://docs.google.com/forms/d/e/XXX/formResponse',fId:'entry.1',fData:'entry.2',csv:'https://docs.google.com/spreadsheets/d/e/XXX/pub?gid=0&single=true&output=csv'}
+const PP_W=880,PP_H=1250,PP_INK='#e4383f',PP_SW=.36,PP_DF=.032;
+const PP_CITIES=T.cities;
+const ppCity=s=>PP_CITIES.find(c=>c.city===s.c&&c.country===s.n);
+let ppB=null,ppCur=-1,ppEdit=false,ppSel=-1,ppFmt='img',ppReady=false;
+const ppStoreGet=()=>{try{return JSON.parse(localStorage.getItem('pp_book')||'null')}catch(e){return null}};
+const ppStoreSet=()=>{try{localStorage.setItem('pp_book',JSON.stringify(ppB))}catch(e){}};
+const ppNewId=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const r=crypto.getRandomValues(new Uint32Array(6));r.forEach(n=>s+=a[n%a.length]);return'ARMY-'+s};
+function ppSeed(str){let h=2166136261;for(const ch of str)h=Math.imul(h^ch.charCodeAt(0),16777619);let s=(h>>>0)%2147483646+1;return()=>(s=s*16807%2147483647)/2147483647}
+function ppFmtDates(ds){ds=[...ds].sort().map(d=>d.split('-').map(Number));const p=n=>String(n).padStart(2,'0');const runs=[];ds.forEach(d=>{const r=runs[runs.length-1];if(r&&r.m===d[1]&&r.y===d[0]&&d[2]===r.b+1)r.b=d[2];else runs.push({y:d[0],m:d[1],a:d[2],b:d[2]})});
+ let out='',lm=null;runs.forEach((r,i)=>{out+=(i?', ':'')+(r.m!==lm?`${r.y}.${p(r.m)}.`:'')+(r.a===r.b?p(r.a):p(r.a)+'-'+p(r.b));lm=r.m});return out}
+function ppShape(x,k,w,h){x.beginPath();
+ if(k==0){const c=h*.28;x.moveTo(c,0);x.lineTo(w-c,0);x.lineTo(w,c);x.lineTo(w,h-c);x.lineTo(w-c,h);x.lineTo(c,h);x.lineTo(0,h-c);x.lineTo(0,c);x.closePath()}
+ else if(k==1){x.ellipse(w/2,h/2,w/2,h/2,0,0,7)}
+ else if(k==2){const n=22,R=h/2;for(let i=0;i<=n*2;i++){const a=i/(n*2)*Math.PI*2,r=i%2?R:R*.9;x.lineTo(w/2+Math.cos(a)*r*w/h,h/2+Math.sin(a)*r)}x.closePath()}
+ else{const c=h*.1;x.moveTo(c,0);x.lineTo(w-c,0);x.arc(w,0,c,Math.PI,Math.PI/2,true);x.lineTo(w,h-c);x.arc(w,h,c,-Math.PI/2,Math.PI,true);x.lineTo(c,h);x.arc(0,h,c,0,-Math.PI/2,true);x.lineTo(0,c);x.arc(0,0,c,Math.PI/2,0,true);x.closePath()}}
+const ppStampCache={};
+function ppStamp(C,k){const key=C.city+'|'+C.country+'|'+k;if(ppStampCache[key])return ppStampCache[key];const rnd=ppSeed(key);
+ const S=1,w=(k==2?300:370)*S,h=(k==2?300:210)*S;const o=document.createElement('canvas');o.width=w+20;o.height=h+20;const x=o.getContext('2d');x.translate(10,10);
+ x.strokeStyle=PP_INK;x.fillStyle=PP_INK;x.lineWidth=5*S;ppShape(x,k,w,h);x.stroke();x.save();x.translate(w*.06,h*.06);x.scale(.88,.88);x.lineWidth=3*S;ppShape(x,k,w,h);x.stroke();x.restore();
+ x.textAlign='center';x.font=`600 ${20*S}px DMMono`;x.fillText(C.country.toUpperCase().slice(0,20),w/2,h*.3);
+ x.setLineDash([3*S,6*S]);x.lineWidth=3*S;x.beginPath();x.moveTo(w*.16,h*.37);x.lineTo(w*.84,h*.37);x.moveTo(w*.16,h*.67);x.lineTo(w*.84,h*.67);x.stroke();x.setLineDash([]);
+ const nm=C.city.toUpperCase().replace(/ \(.*\)/,'');let fs=78*S;x.font=`700 ${fs}px BigSh`;while(x.measureText(nm).width>w*.72&&fs>20)x.font=`700 ${--fs}px BigSh`;x.fillText(nm,w/2,h*.52+fs*.34);
+ x.font=`400 ${15*S}px DMMono`;x.fillText('★ BTS WORLD TOUR ★',w/2,h*.8);
+ x.globalCompositeOperation='destination-out';for(let i=0;i<2200;i++){x.globalAlpha=rnd()*.9;x.beginPath();x.arc(rnd()*w,rnd()*h,rnd()*2.2,0,7);x.fill()}
+ ppStampCache[key]={c:o,url:o.toDataURL()};return ppStampCache[key]}
+function ppSpaced(x,t,cx,y,ls){const ws=[...t].map(ch=>x.measureText(ch).width);const tot=ws.reduce((a,b)=>a+b,0)+ls*(t.length-1);let px=cx-tot/2;x.textAlign='left';[...t].forEach((ch,i)=>{x.fillText(ch,px,y);px+=ws[i]+ls})}
+function ppCover(){const W=PP_W,H=PP_H,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ x.fillStyle='#ee1d3e';x.fillRect(0,0,W,H);x.fillStyle='rgba(0,0,0,.13)';for(let yy=20;yy<H;yy+=40)for(let xx=20;xx<W;xx+=40){x.beginPath();x.arc(xx,yy,3,0,7);x.fill()}
+ const g=x.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.25)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle='#111';x.lineWidth=7;x.beginPath();x.roundRect(W*.045,H*.045,W*.91,H*.91,35);x.stroke();
+ x.textBaseline='top';x.fillStyle='#fff';x.font='700 108px BigSh';ppSpaced(x,'ARMY',W/2,H*.12,13);ppSpaced(x,'PASSPORT',W/2,H*.12+117,13);
+ // Big Dipper — real star positions
+ const st={Dubhe:[11.062,61.75],Merak:[11.031,56.38],Phecda:[11.897,53.69],Megrez:[12.257,57.03],Alioth:[12.9,55.96],Mizar:[13.399,54.93],Alkaid:[13.792,49.31]};
+ const P={};for(const k in st){const[ra,de]=st[k];P[k]=[-(ra-12.4)*15*Math.cos(55*Math.PI/180),-(de-55.5)]}
+ const xs=Object.values(P).map(p=>p[0]),ys=Object.values(P).map(p=>p[1]);const mx=(Math.max(...xs)+Math.min(...xs))/2,my=(Math.max(...ys)+Math.min(...ys))/2,sc=170/(Math.max(...xs)-Math.min(...xs));
+ const box=W*.74,u=box/200,ox=(W-box)/2,oy=H*.23;const Q={};for(const k in P)Q[k]=[ox+(100+(P[k][0]-mx)*sc)*u,oy+(100+(P[k][1]-my)*sc)*u];
+ x.strokeStyle='#111';x.lineWidth=2.5*u;x.lineJoin='round';x.beginPath();['Alkaid','Mizar','Alioth','Megrez','Dubhe','Merak','Phecda','Megrez'].forEach((k,i)=>i?x.lineTo(...Q[k]):x.moveTo(...Q[k]));x.stroke();
+ x.fillStyle='#fff';x.lineWidth=1.6*u;for(const k in Q){const[cx,cy]=Q[k];x.beginPath();for(let i=0;i<10;i++){const r=(i%2?2.7:6.5)*u,a=-Math.PI/2+i*Math.PI/5;x.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}x.closePath();x.fill();x.stroke()}
+ x.fillStyle='#111';x.font='700 63px BigSh';ppSpaced(x,'BTS',W/2,H*.69,9);ppSpaced(x,'WORLD TOUR',W/2,H*.75,9);x.fillStyle='#fff';x.font='700 88px BigSh';ppSpaced(x,"'ARIRANG'",W/2,H*.81,9);
+ return c}
+function ppPaper(n){const W=PP_W,H=PP_H,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ x.fillStyle='#f8f6f1';x.fillRect(0,0,W,H);const rnd=ppSeed('paper'+n);x.fillStyle='rgba(120,100,70,.05)';for(let i=0;i<1400;i++){x.beginPath();x.arc(rnd()*W,rnd()*H,rnd()*1.6,0,7);x.fill()}
+ x.save();x.globalAlpha=.05;x.fillStyle='#111';x.translate(W/2,H/2);x.rotate(-.35);x.font='700 230px BigSh';x.textAlign='center';x.textBaseline='middle';x.fillText('ARIRANG',0,0);x.restore();
+ x.fillStyle='#8a8070';x.textAlign='center';x.textBaseline='alphabetic';x.font='700 44px Georgia,serif';x.fillText('WORLD TOUR CITY STAMPS',W/2,96);x.fillRect(44,116,W-88,3);
+ x.font='400 19px DMMono';x.textAlign='left';x.fillText('BTS · ARIRANG',52,146);x.textAlign='right';x.fillText('PAGE '+n,W-52,146);x.fillRect(44,158,W-88,1.5);
+ x.fillStyle='#b2a998';x.font='400 17px DMMono';x.textAlign='center';x.fillText('ARMY PASSPORT · gwguinnie.github.io/Arirang',W/2,H-34);return c}
+const ppPaperCache={};const ppPaperURL=n=>ppPaperCache[n]||(ppPaperCache[n]=ppPaper(n).toDataURL('image/jpeg',.9));
+function ppDrawPage(i){const c=ppPaper(i+1),x=c.getContext('2d'),W=PP_W;
+ (ppB.pages[i]||[]).forEach(s=>{const C=ppCity(s);if(!C)return;const im=ppStamp(C,s.k).c;const sw=W*PP_SW,ih=sw*im.height/im.width,dh=W*PP_DF*1.3,mt=W*.006,tot=ih+dh-mt;
+  const cx=s.x/100*W,cy=s.y/100*PP_H;x.save();x.translate(cx,cy);x.rotate(s.r*Math.PI/180);x.globalAlpha=.92;x.globalCompositeOperation='multiply';x.drawImage(im,-sw/2,-tot/2,sw,ih);
+  x.globalAlpha=1;x.globalCompositeOperation='source-over';x.fillStyle='#1d1d1d';x.font=`400 ${W*PP_DF}px DMMono`;x.textBaseline='middle';ppSpaced(x,ppFmtDates(s.d),0,-tot/2+ih-mt+dh/2,1.5);x.restore()});return c}
+function ppSpread(a,b){const W=PP_W,H=PP_H,c=document.createElement('canvas');c.width=W*2;c.height=H;const x=c.getContext('2d');x.drawImage(ppDrawPage(a),0,0);x.drawImage(b<ppB.pages.length?ppDrawPage(b):ppPaper(b+1),W,0);
+ const g=x.createLinearGradient(W-60,0,W+60,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,'rgba(0,0,0,.22)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(W-60,0,120,H);return c}
+/* --- tiny PDF writer: one JPEG per page --- */
+async function ppPDF(canvases){const pw=249.45,ph=354.33;const enc=new TextEncoder();const parts=[];let len=0;const offs=[];const put=p=>{const b=typeof p==='string'?enc.encode(p):p;parts.push(b);len+=b.length};
+ const jp=await Promise.all(canvases.map(c=>new Promise(r=>c.toBlob(b=>b.arrayBuffer().then(a=>r(new Uint8Array(a))),'image/jpeg',.9))));
+ const n=canvases.length;put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');const obj=(id,body)=>{offs[id]=len;put(`${id} 0 obj\n`);body();put('\nendobj\n')};
+ obj(1,()=>put('<< /Type /Catalog /Pages 2 0 R >>'));obj(2,()=>put(`<< /Type /Pages /Count ${n} /Kids [${canvases.map((_,i)=>`${3+i*3} 0 R`).join(' ')}] >>`));
+ canvases.forEach((c,i)=>{const p=3+i*3;obj(p,()=>put(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 ${p+1} 0 R >> >> /Contents ${p+2} 0 R >>`));
+  obj(p+1,()=>{put(`<< /Type /XObject /Subtype /Image /Width ${c.width} /Height ${c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jp[i].length} >>\nstream\n`);put(jp[i]);put('\nendstream')});
+  const cs=`q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`;obj(p+2,()=>put(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`))});
+ const xref=len,tot=3+n*3;put(`xref\n0 ${tot}\n0000000000 65535 f \n`);for(let i=1;i<tot;i++)put(String(offs[i]).padStart(10,'0')+' 00000 n \n');put(`trailer\n<< /Size ${tot} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+ return new Blob(parts,{type:'application/pdf'})}
+const ppBlob=c=>new Promise(r=>c.toBlob(r,'image/jpeg',.92));
+async function ppDeliver(files){try{if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,title:'ARMY PASSPORT'});return}}catch(e){if(e&&e.name==='AbortError')return}
+ for(const f of files){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();await new Promise(r=>setTimeout(r,450))}}
+/* --- cloud (Google Form → published CSV) --- */
+function ppCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}else if(ch==='"')q=true;else if(ch===','){r.push(f);f=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=ch}if(f||r.length){r.push(f);rows.push(r)}return rows}
+function ppPush(){if(!PP_CLOUD)return;const fd=new FormData();fd.append(PP_CLOUD.fId,ppB.id);fd.append(PP_CLOUD.fData,JSON.stringify({p:ppB.pages,t:Date.now()}));fetch(PP_CLOUD.form,{method:'POST',mode:'no-cors',body:fd}).then(()=>ppMsg('saved ✓ '+ppB.id)).catch(()=>ppMsg('saved on this phone — cloud save failed, try DONE again'))}
+async function ppPull(id){const t=await (await fetch(PP_CLOUD.csv+(PP_CLOUD.csv.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'})).text();let best=null;
+ ppCSV(t).forEach(r=>{const i=r.findIndex(v=>v.trim().toUpperCase()===id);if(i<0)return;for(const v of r){if(v.startsWith('{')){try{const d=JSON.parse(v);if(!best||d.t>best.t)best=d}catch(e){}}}});return best}
+/* --- UI --- */
+const $p=id=>document.getElementById(id);
+function ppMsg(t){const m=$p('ppMsg');if(m)m.textContent=t}
+function ppSave(push){ppB.pages=ppB.pages.filter((p,i)=>p.length||i===ppB.pages.length-1||i<=ppCur);if(!ppB.pages.length)ppB.pages=[[]];ppB.t=Date.now();ppStoreSet();if(push)ppPush()}
+const ppPast=()=>PP_CITIES.map((c,i)=>[c,i,c.dates.filter(d=>d<=TODAY)]).filter(x=>x[2].length);
+const ppChip=d=>{const x=new Date(d+'T00:00:00');return x.toLocaleString('en',{weekday:'short'}).toUpperCase()+' '+x.getDate()+' '+x.toLocaleString('en',{month:'short'}).toUpperCase()};
+function ppFillCity(){const sel=$p('ppCity'),list=ppPast();sel.innerHTML=list.map(([c,i])=>`<option value="${i}">${c.flag} ${esc(c.city)} — ${esc(c.venue)}</option>`).reverse().join('');ppFillDates()}
+function ppFillDates(){const c=PP_CITIES[+$p('ppCity').value];const box=$p('ppDates');if(!c){box.innerHTML='';return}
+ box.innerHTML=c.dates.filter(d=>d<=TODAY).map(d=>`<button type="button" class="ppchip" data-d="${d}">${ppChip(d)}</button>`).join('');ppAddState()}
+function ppAddState(){$p('ppAdd').disabled=!$p('ppDates').querySelector('.ppchip.on')}
+function ppRender(){if(!ppReady)return;const book=$p('ppBook'),cov=ppCur<0;book.classList.toggle('cov',cov);book.classList.toggle('edit',ppEdit&&!cov);
+ if(cov){book.style.backgroundImage='';book.innerHTML=`<img class="ppcov" alt="ARMY PASSPORT cover" src="${window._ppCovURL||(window._ppCovURL=ppCover().toDataURL('image/jpeg',.92))}">`}
+ else{book.style.backgroundImage=`url(${ppPaperURL(ppCur+1)})`;book.innerHTML='';(ppB.pages[ppCur]||[]).forEach((s,i)=>{const C=ppCity(s);if(!C)return;const d=document.createElement('div');d.className='ppst'+(ppEdit?(i===ppSel?' sel':' ed'):'');d.dataset.i=i;
+  d.style.left=s.x+'%';d.style.top=s.y+'%';d.style.transform=`translate(-50%,-50%) rotate(${s.r}deg)`;d.innerHTML=`<img alt="${esc(C.city)} stamp" src="${ppStamp(C,s.k).url}" draggable="false"><div class="d">${ppFmtDates(s.d)}</div>`;book.appendChild(d)});
+  if(!ppB.pages[ppCur].length&&!ppEdit)book.insertAdjacentHTML('beforeend','<div class="ppempty">empty page</div>')}
+ const n=ppB.pages.length;$p('ppPg').textContent=cov?'COVER':`PAGE ${ppCur+1} / ${n}`;$p('ppPrev').disabled=cov;
+ const nx=$p('ppNext');nx.textContent=cov?'OPEN ›':(ppCur===n-1?'+ PAGE ›':'NEXT ›');nx.disabled=!cov&&ppCur===n-1&&!ppB.pages[ppCur].length;
+ $p('ppTools').hidden=!(ppEdit&&!cov);$p('ppForm').hidden=!(ppEdit&&!cov);$p('ppEditBtn').hidden=ppEdit||cov;
+ ['ppRL','ppRR','ppDel'].forEach(id=>$p(id).disabled=ppSel<0);
+ $p('ppMode').textContent=cov?'':ppEdit?'EDITING':'SAVED';$p('ppMode').className='ppmode'+(ppEdit?' e':'');
+ const pairs=Math.ceil(n/2);$p('ppList').innerHTML=ppFmt==='img'?['COVER',...Array.from({length:pairs},(_,i)=>`PAGES ${i*2+1}–${i*2+2}`)].map((t,i)=>`<div>${'①②③④⑤⑥⑦⑧⑨⑩⑪⑫'[i]||i+1} ${t}</div>`).join(''):`<div>COVER + ${n} PAGE${n>1?'S':''} · 1 FILE</div>`;
+ $p('ppSaveBtn').textContent=ppFmt==='img'?`⬇ SAVE ${pairs+1} IMAGES`:'⬇ SAVE PDF';document.querySelectorAll('#ppFmt .ppopt').forEach(o=>o.classList.toggle('on',o.dataset.f===ppFmt));
+ $p('ppId').textContent=ppB.id}
+function ppInit(){if(ppReady)return;ppB=ppStoreGet();if(!ppB||!Array.isArray(ppB.pages))ppB={id:ppNewId(),pages:[[]],t:0};if(!ppB.pages.length)ppB.pages=[[]];
+ $p('ppCloud').hidden=!PP_CLOUD;$p('ppLocal').hidden=!!PP_CLOUD;
+ Promise.all([document.fonts.load('700 40px BigSh'),document.fonts.load('400 20px DMMono')]).catch(()=>{}).then(()=>{ppReady=true;ppFillCity();ppRender()});
+ $p('ppCity').onchange=ppFillDates;
+ $p('ppDates').onclick=e=>{const b=e.target.closest('.ppchip');if(b){b.classList.toggle('on');ppAddState()}};
+ $p('ppAdd').onclick=()=>{const c=PP_CITIES[+$p('ppCity').value];const ds=[...$p('ppDates').querySelectorAll('.ppchip.on')].map(b=>b.dataset.d);if(!c||!ds.length)return;
+  const all=ppB.pages.flat().length,pg=ppB.pages[ppCur],j=pg.length;pg.push({c:c.city,n:c.country,d:ds,k:all%4,x:50+((j*17)%30-15),y:30+((j*23)%45),r:Math.round((Math.random()-.5)*14)});ppSel=pg.length-1;
+  $p('ppDates').querySelectorAll('.ppchip.on').forEach(b=>b.classList.remove('on'));ppAddState();ppSave(false);ppRender();gc('passport-stamp-'+c.city)};
+ const rot=dv=>{if(ppSel<0)return;const s=ppB.pages[ppCur][ppSel];s.r=Math.max(-45,Math.min(45,s.r+dv));ppSave(false);ppRender()};
+ $p('ppRL').onclick=()=>rot(-6);$p('ppRR').onclick=()=>rot(6);
+ $p('ppDel').onclick=()=>{if(ppSel<0)return;ppB.pages[ppCur].splice(ppSel,1);ppSel=-1;ppSave(false);ppRender()};
+ $p('ppDone').onclick=()=>{ppEdit=false;ppSel=-1;ppSave(true);ppRender();ppMsg(PP_CLOUD?'saving…':'saved on this phone ✓');gc('passport-done')};
+ $p('ppEditBtn').onclick=()=>{ppEdit=true;ppSel=-1;ppRender()};
+ $p('ppPrev').onclick=()=>{if(ppCur<0)return;ppCur--;ppSel=-1;if(ppEdit){ppEdit=false;ppSave(true)}ppRender()};
+ $p('ppNext').onclick=()=>{if(ppCur>=0&&ppEdit){ppEdit=false;ppSave(true)}if(ppCur===ppB.pages.length-1){if(!ppB.pages[ppCur].length)return;ppB.pages.push([]);ppSave(false)}ppCur++;ppSel=-1;ppEdit=!ppB.pages[ppCur].length;ppRender()};
+ // drag
+ const book=$p('ppBook');let drag=null;
+ book.addEventListener('pointerdown',e=>{if(!ppEdit||ppCur<0)return;const el=e.target.closest('.ppst');if(!el){if(ppSel>=0){ppSel=-1;ppRender()}return}
+  const i=+el.dataset.i;if(ppSel!==i){ppSel=i;ppRender()}const s=ppB.pages[ppCur][i],r=book.getBoundingClientRect();drag={s,r,sx:e.clientX,sy:e.clientY,x0:s.x,y0:s.y,el:book.querySelector(`.ppst[data-i="${i}"]`)};book.setPointerCapture(e.pointerId);e.preventDefault()});
+ book.addEventListener('pointermove',e=>{if(!drag)return;const{s,r}=drag;s.x=Math.max(8,Math.min(92,drag.x0+(e.clientX-drag.sx)/r.width*100));s.y=Math.max(16,Math.min(92,drag.y0+(e.clientY-drag.sy)/r.height*100));drag.el.style.left=s.x+'%';drag.el.style.top=s.y+'%'});
+ const end=()=>{if(drag){drag=null;ppSave(false)}};book.addEventListener('pointerup',end);book.addEventListener('pointercancel',end);
+ // save
+ $p('ppFmt').onclick=e=>{const o=e.target.closest('.ppopt');if(o){ppFmt=o.dataset.f;ppRender()}};
+ $p('ppSaveBtn').onclick=async()=>{const b=$p('ppSaveBtn'),t=b.textContent;b.disabled=true;b.textContent='making…';try{const n=ppB.pages.length,id=ppB.id;
+  if(ppFmt==='img'){const files=[new File([await ppBlob(ppCover())],`${id}-cover.jpg`,{type:'image/jpeg'})];for(let i=0;i<n;i+=2)files.push(new File([await ppBlob(ppSpread(i,i+1))],`${id}-pages-${i+1}-${i+2}.jpg`,{type:'image/jpeg'}));await ppDeliver(files);gc('passport-save-img')}
+  else{const pdf=await ppPDF([ppCover(),...ppB.pages.map((_,i)=>ppDrawPage(i))]);await ppDeliver([new File([pdf],`${id}.pdf`,{type:'application/pdf'})]);gc('passport-save-pdf')}}
+  catch(e){alert('Could not make the file — please try again')}b.disabled=false;b.textContent=t};
+ $p('ppCopy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(ppB.id).then(()=>{$p('ppCopy').textContent='COPIED ✓';setTimeout(()=>$p('ppCopy').textContent='COPY',1500)})};
+ $p('ppOpen').onclick=async()=>{const id=$p('ppIdIn').value.trim().toUpperCase().replace(/^(?!ARMY-)/,'ARMY-');if(!/^ARMY-[A-Z0-9]{6}$/.test(id)){ppMsg('ID looks like ARMY-XXXXXX');return}
+  ppMsg('opening '+id+'…');try{const d=await ppPull(id);if(!d){ppMsg('no passport found for '+id);return}ppB={id,pages:d.p&&d.p.length?d.p:[[]],t:d.t};ppStoreSet();ppCur=-1;ppEdit=false;ppSel=-1;ppRender();ppMsg('opened '+id+' ✓');gc('passport-open-id')}catch(e){ppMsg('could not reach the cloud — try again')}};
+}
+window.ppOpen=()=>{ppInit();ppRender()};
+
 const GIVEAWAY_ON=false; // set true to show the GIVEAWAY tab again
-const VIEWS_OK=['tour','songs','news','ticket','random','jinday',...(GIVEAWAY_ON?['giveaway']:[]),'thseats'];
+const JINDAY_ON=false; // set true to show the JIN DAY tab again
+const THS_ON=false; // set true to show the TH SEATS tab again
+const VIEWS_OK=['tour','songs','news','ticket','random',...(JINDAY_ON?['jinday']:[]),...(GIVEAWAY_ON?['giveaway']:[]),...(THS_ON?['thseats']:[]),'passport'];
 function route(){const h=location.hash.slice(1);const v=VIEWS_OK.includes(h)&&!(h==='jinday'&&!jdItems().length)&&!(h==='thseats'&&!window.THS_OK)?h:'tour';
   document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
   document.querySelectorAll('nav.tabs a').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
-  if(v==='tour'&&window._mapApply)setTimeout(window._mapApply,0);if(v==='thseats')thsOpen();}
+  if(v==='tour'&&window._mapApply)setTimeout(window._mapApply,0);if(v==='thseats')thsOpen();if(v==='passport')window.ppOpen();}
 window.addEventListener('hashchange',()=>{route();gc('tab-'+(VIEWS_OK.includes(location.hash.slice(1))?location.hash.slice(1):'tour'))});
 renderHero();renderStops();renderSongStats();renderAlbums();renderNews();initTicket();initRandom();if(GIVEAWAY_ON)document.querySelector('a.gvtab').hidden=false;renderJinDay();document.getElementById('gvbox')?.addEventListener('click',e=>{const a=e.target.closest('a[data-gv]');if(a)gc('giveaway-'+a.dataset.gv)});route();{const h=location.hash.slice(1);if(h&&h!=='tour'&&VIEWS_OK.includes(h))gcLater('tab-'+h)}
   {const b=document.getElementById('jdshow');if(b)b.onclick=()=>{document.getElementById('jdgate').style.display='none';const m=document.getElementById('jdmsg');m.style.display='';gc('jinday-show-map');jdLoad()}}renderMap();
