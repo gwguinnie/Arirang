@@ -1252,7 +1252,7 @@ window.THS_OK=false;
 /* ---------- router ---------- */
 /* ===== ARMY PASSPORT ===== */
 // Cross-device sync: fill these in once the Google Form/Sheet exists, then the ID box appears.
-const PP_CLOUD=null; // {form:'https://docs.google.com/forms/d/e/XXX/formResponse',fId:'entry.1',fData:'entry.2',csv:'https://docs.google.com/spreadsheets/d/e/XXX/pub?gid=0&single=true&output=csv'}
+const PP_CLOUD={form:'https://docs.google.com/forms/d/e/1FAIpQLSeJ9N_kmwjAhCWXI8hOGSwTEnsQwoOlVUVCaCV5ehdEt7sZgQ/formResponse',fId:'entry.930256847',fData:'entry.469194238',sheet:'1AJy3ZCdZuvFg8wKfegF-VV64th5wpH_TyX1zlJc5uW4'};
 const PP_W=880,PP_H=1250,PP_INK='#e4383f',PP_SW=.36,PP_DF=.032;
 const PP_CITIES=T.cities;
 const ppCity=s=>PP_CITIES.find(c=>c.city===s.c&&c.country===s.n);
@@ -1321,9 +1321,12 @@ async function ppDeliver(files){try{if(navigator.canShare&&navigator.canShare({f
  for(const f of files){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();await new Promise(r=>setTimeout(r,450))}}
 /* --- cloud (Google Form → published CSV) --- */
 function ppCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}else if(ch==='"')q=true;else if(ch===','){r.push(f);f=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=ch}if(f||r.length){r.push(f);rows.push(r)}return rows}
-function ppPush(){if(!PP_CLOUD)return;const fd=new FormData();fd.append(PP_CLOUD.fId,ppB.id);fd.append(PP_CLOUD.fData,JSON.stringify({p:ppB.pages,t:Date.now()}));fetch(PP_CLOUD.form,{method:'POST',mode:'no-cors',body:fd}).then(()=>ppMsg('saved ✓ '+ppB.id)).catch(()=>ppMsg('saved on this phone — cloud save failed, try DONE again'))}
-async function ppPull(id){const t=await (await fetch(PP_CLOUD.csv+(PP_CLOUD.csv.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'})).text();let best=null;
- ppCSV(t).forEach(r=>{const i=r.findIndex(v=>v.trim().toUpperCase()===id);if(i<0)return;for(const v of r){if(v.startsWith('{')){try{const d=JSON.parse(v);if(!best||d.t>best.t)best=d}catch(e){}}}});return best}
+function ppPush(){if(!PP_CLOUD)return;const fd=new URLSearchParams();fd.append(PP_CLOUD.fId,ppB.id);fd.append(PP_CLOUD.fData,JSON.stringify({p:ppB.pages,t:Date.now()}));fetch(PP_CLOUD.form,{method:'POST',mode:'no-cors',body:fd}).then(()=>ppMsg('saved ✓ '+ppB.id)).catch(()=>ppMsg('saved on this phone — cloud save failed, try DONE again'))}
+function ppPull(id){return new Promise((res,rej)=>{const cb='ppcb'+Date.now();const sc=document.createElement('script');const t=setTimeout(()=>{clean();rej(new Error('timeout'))},12000);
+ const clean=()=>{clearTimeout(t);delete window[cb];sc.remove()};
+ window[cb]=r=>{clean();try{let best=null;((r.table||{}).rows||[]).forEach(row=>{const v=row.c&&row.c[0]&&row.c[0].v;if(typeof v==='string'&&v.startsWith('{')){try{const d=JSON.parse(v);if(!best||d.t>best.t)best=d}catch(e){}}});res(best)}catch(e){rej(e)}};
+ sc.onerror=()=>{clean();rej(new Error('load'))};
+ sc.src=`https://docs.google.com/spreadsheets/d/${PP_CLOUD.sheet}/gviz/tq?tqx=responseHandler:${cb}&tq=${encodeURIComponent(`select C where B = '${id}'`)}&_=${Date.now()}`;document.head.appendChild(sc)})}
 /* --- UI --- */
 const $p=id=>document.getElementById(id);
 function ppMsg(t){const m=$p('ppMsg');if(m)m.textContent=t}
