@@ -1,5 +1,9 @@
 # BTS news log
 
+## 2026-12-08 (เที่ยง)
+- Singapore flights Dec 16-23 +62%, hotels +49% (Korea Herald) https://www.koreaherald.com/article/10961394
+- Jimin 'I was happy' post after Bangkok shows (Korea Daily) https://en.koreadaily.com/bts-jimin-bangkok-concert-happy/
+
 ## 2026-12-07 (เที่ยง)
 - Lisa at BTS Bangkok show, photo w/ Jung Kook & j-hope (StarNews) https://www.starnewskorea.com/en/star/2026/12/07/2026120707171141235
 - AAA 2026 Best Artist (singer), BIGHIT Kim Hyeon-jung Best Producer (StarNews) https://www.starnewskorea.com/en/music/2026/12/06/2026120617355498556
