@@ -1,5 +1,10 @@
 # BTS news log
 
+## 2026-12-09 (เที่ยง)
+- Jin KDOL Nov monthly No.1 + Dec 4 daily + wk49 (StarNews) https://www.starnewskorea.com/en/music/2026/12/09/2026120907013950579
+- Jimin Weverse live mental health message, 3.7M viewers (StarNews) https://www.starnewskorea.com/en/music/2026/12/09/2026120908495623823
+- Straits Times weeklong BTS special (Sports Kyunghyang) https://sports.khan.co.kr/en/article/202612070829007
+
 ## 2026-12-08 (เที่ยง)
 - Singapore flights Dec 16-23 +62%, hotels +49% (Korea Herald) https://www.koreaherald.com/article/10961394
 - Jimin 'I was happy' post after Bangkok shows (Korea Daily) https://en.koreadaily.com/bts-jimin-bangkok-concert-happy/
@@ -47,16 +52,4 @@
 ## 2026-11-26 (เที่ยง)
 - Jung Kook APEA 2026 Asia-Pacific Young Leaders Under 30 (StarNews) https://starnewskorea.com/en/music/2026/11/26/2026112606375053288
 - Jin Idol Pick Nov week 3, 6th straight week, 78th No.1 (StarNews) https://www.starnewskorea.com/en/music/2026/11/26/2026112606324281083
-
-## 2026-11-25 (เที่ยง)
-- Jung Kook 'Standing Next to You' 100M streams Billboard Japan (Korea Herald) https://www.koreaherald.com/article/10948782
-- Jin 'Epiphany' in 'K-Pop: The Debut' trailer (StarNews) https://www.starnewskorea.com/en/music/2026/11/25/2026112508260692517
-- V memorised Naatu Naatu, RRR team thanks V & Jung Kook (Gulf News) https://gulfnews.com/entertainment/bts-v-has-memorised-naatu-naatu-dance-rrr-team-thanks-him-and-jung-kook-1.500759307
-- V reserve training '5 kills' viral posts (Korea Herald) https://www.koreaherald.com/article/10947905
-
-## 2026-11-24 (เที่ยง)
-- Jimin keywords top trending 10+ regions, 3 days after Kaohsiung (StarNews) https://www.starnewskorea.com/en/music/2026/11/24/2026112408345454926
-- Jin No.1 MyOnePick October Charity Star (StarNews) https://www.starnewskorea.com/en/music/2026/11/24/2026112408302836086
-- Jin, V, Jung Kook 'human tripod' at final Kaohsiung show (StarNews) https://starnewskorea.com/en/music/2026/11/23/2026112316240974703
-- Jung Kook Kaohsiung vlog 41M views <26h, Kaohsiung mayor comment (StarNews) https://www.starnewskorea.com/en/music/2026/11/23/2026112307090410578
 
