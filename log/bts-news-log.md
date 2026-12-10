@@ -1,5 +1,11 @@
 # BTS news log
 
+## 2026-12-10 (เที่ยง)
+- Jimin 'Who' Spotify Korea 2026 year-end No.1 3rd year (StarNews) https://www.starnewskorea.com/en/music/2026/12/10/2026121007330274587
+- Billboard 2026 year-end Top Tours No.1, $586.3M/48 shows (StarNews) https://www.starnewskorea.com/en/music/2026/12/09/2026120914032778168
+- Genius Top Artists 2026 only Korean act; ARIRANG No.2 Germany year-end (StarNews) https://www.starnewskorea.com/en/music/2026/12/09/2026120907115459779
+- RM condolences for Jackie Liang (StarNews) https://www.starnewskorea.com/en/star/2026/12/09/2026120915533322293
+
 ## 2026-12-09 (เที่ยง)
 - Jin KDOL Nov monthly No.1 + Dec 4 daily + wk49 (StarNews) https://www.starnewskorea.com/en/music/2026/12/09/2026120907013950579
 - Jimin Weverse live mental health message, 3.7M viewers (StarNews) https://www.starnewskorea.com/en/music/2026/12/09/2026120908495623823
