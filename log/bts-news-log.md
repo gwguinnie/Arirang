@@ -1,5 +1,8 @@
 # BTS news log
 
+## 2026-12-11 (เที่ยง)
+- Bandsintown K-pop ticket clicks +210%, BTS 55% of increase (StarNews) https://www.starnewskorea.com/en/music/2026/12/10/2026121017420773278
+
 ## 2026-12-10 (เที่ยง)
 - Jimin 'Who' Spotify Korea 2026 year-end No.1 3rd year (StarNews) https://www.starnewskorea.com/en/music/2026/12/10/2026121007330274587
 - Billboard 2026 year-end Top Tours No.1, $586.3M/48 shows (StarNews) https://www.starnewskorea.com/en/music/2026/12/09/2026120914032778168
@@ -51,11 +54,4 @@
 ## 2026-11-28 (เที่ยง)
 - Melon Global-K Chart report: BTS No.1 combined 59/143 days, top on Melon/Tencent/Line (Korea Herald) https://www.koreaherald.com/article/10952210
 - Taiwan ARMY 'Sea Turtle Strategy' privacy campaign (Korea Herald) https://www.koreaherald.com/article/10950516
-
-## 2026-11-27 (เที่ยง)
-- Jung Kook features on Code Kunst 'Love Is Blind' (Prankstar, Dec 3) (Variety India) https://varietyindia.com/love-is-blind-bts-jungkook-feature-code-kunsts-album-prankstar/
-
-## 2026-11-26 (เที่ยง)
-- Jung Kook APEA 2026 Asia-Pacific Young Leaders Under 30 (StarNews) https://starnewskorea.com/en/music/2026/11/26/2026112606375053288
-- Jin Idol Pick Nov week 3, 6th straight week, 78th No.1 (StarNews) https://www.starnewskorea.com/en/music/2026/11/26/2026112606324281083
 
