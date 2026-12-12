@@ -1,5 +1,8 @@
 # BTS news log
 
+## 2026-12-12 (เที่ยง)
+- Jin IdolChart Dec birthday vote No.1 + Nov donation star No.1 (StarNews) https://starnewskorea.com/music/2026/12/11/2026121108245317626
+
 ## 2026-12-11 (เที่ยง)
 - Bandsintown K-pop ticket clicks +210%, BTS 55% of increase (StarNews) https://www.starnewskorea.com/en/music/2026/12/10/2026121017420773278
 
@@ -50,8 +53,3 @@
 ## 2026-11-29 (เที่ยง)
 - Bangkok purple: Siam Paragon/Siam Mit Town lit, BTS Pop-Up Arirang in Bangkok to Dec 13 (StarNews) https://www.starnewskorea.com/en/music/2026/11/27/2026112717283445630
 - Weverse Go app launches Nov 30 for THE CITY ARIRANG Singapore (JoongAng Daily) https://www.koreajoongangdaily.com/entertainment/weverse-to-launch-dedicated-app-for-btss-the-city-project-in-singapore/12987529
-
-## 2026-11-28 (เที่ยง)
-- Melon Global-K Chart report: BTS No.1 combined 59/143 days, top on Melon/Tencent/Line (Korea Herald) https://www.koreaherald.com/article/10952210
-- Taiwan ARMY 'Sea Turtle Strategy' privacy campaign (Korea Herald) https://www.koreaherald.com/article/10950516
-
