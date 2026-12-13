@@ -1,5 +1,9 @@
 # BTS news log
 
+## 2026-12-13 (เที่ยง)
+- KL Day 1 Bukit Jalil sold-out, first Malaysia show in 11 yrs (The Star) https://www.thestar.com.my/news/nation/2026/12/13/bts-return-sparks-a-purple-frenzy
+- Surprise 2026-12-12 KL: Look Here, Attack on Bangtan (btsboy.com / X @btschartsxdaily)
+
 ## 2026-12-12 (เที่ยง)
 - Jin IdolChart Dec birthday vote No.1 + Nov donation star No.1 (StarNews) https://starnewskorea.com/music/2026/12/11/2026121108245317626
 
@@ -50,6 +54,3 @@
 - Jin No.1 PeakDolm Dec birthday vote + Weeekly Pick Chart wk46 (StarNews) https://www.starnewskorea.com/en/music/2026/11/30/2026113006513888088
 - Kaohsiung restaurants' 'Kim Seok-jin Set' long lines (StarNews) https://www.starnewskorea.com/en/music/2026/11/29/2026112911453290932
 
-## 2026-11-29 (เที่ยง)
-- Bangkok purple: Siam Paragon/Siam Mit Town lit, BTS Pop-Up Arirang in Bangkok to Dec 13 (StarNews) https://www.starnewskorea.com/en/music/2026/11/27/2026112717283445630
-- Weverse Go app launches Nov 30 for THE CITY ARIRANG Singapore (JoongAng Daily) https://www.koreajoongangdaily.com/entertainment/weverse-to-launch-dedicated-app-for-btss-the-city-project-in-singapore/12987529
