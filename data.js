@@ -755,6 +755,10 @@ window.TOUR={
   "2026-12-12": [
    "Look Here",
    "Attack on Bangtan"
+  ],
+  "2026-12-13": [
+   "Path",
+   "I Need U"
   ]
  },
  "mainset": [
