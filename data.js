@@ -1,6 +1,6 @@
 /* ARIRANG World Tour Tracker data. Edit the JSON below; keep it valid JSON. */
 window.TOUR={
- "updated": "2026-12-13",
+ "updated": "2026-12-15",
  "source_note": "Tour: Wikipedia/Live Nation. Surprise songs: btsboy.com, Wikipedia, Forbes.",
  "legs": [
   "Opening · Korea & Japan",
@@ -474,6 +474,37 @@ window.TOUR={
     "2027-03-13",
     "2027-03-14",
     "2027-03-16"
+   ]
+  },
+  {
+   "city": "Sapporo",
+   "country": "Japan",
+   "flag": "🇯🇵",
+   "venue": "Daiwa House Premist Dome",
+   "lat": 43.02,
+   "lon": 141.41,
+   "leg": 8,
+   "dates": [
+    "2027-03-27",
+    "2027-03-28"
+   ]
+  },
+  {
+   "city": "Tokyo",
+   "country": "Japan",
+   "flag": "🇯🇵",
+   "venue": "MUFG Stadium (National Stadium)",
+   "lat": 35.68,
+   "lon": 139.71,
+   "leg": 8,
+   "dates": [
+    "2027-04-08",
+    "2027-04-10",
+    "2027-04-11",
+    "2027-04-24",
+    "2027-04-25",
+    "2027-04-27",
+    "2027-04-28"
    ]
   }
  ],
