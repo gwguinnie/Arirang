@@ -1,5 +1,9 @@
 # BTS news log
 
+## 2026-12-16 (เที่ยง)
+- JK x CODE KUNST 'Love Is Blind' Billboard Digital Song Sales No.1, Global 200 No.34 (StarNews) https://www.starnewskorea.com/en/music/2026/12/16/2026121611374690326
+- Billboard 25 Best K-Pop Songs 2026: 'Body to Body' No.1 (StarNews) https://www.starnewskorea.com/en/music/2026/12/15/2026121515423069676
+
 ## 2026-12-15 (เที่ยง)
 - Japan 2027 +9 shows: Sapporo Dome Mar 27-28, Tokyo National Stadium Apr 8/10/11/24/25/27/28 (Time Out Tokyo / Newspim) https://www.timeout.com/tokyo/news/bts-announces-additional-japan-tour-dates-for-2027-121426
 - KL 180,000+ over 2 nights, night 1 92,000 beats Coldplay record (The Star) https://thestar.com.my/news/nation/2026/12/14/bts-reigns-supreme-on-year-end-touring-chart
@@ -44,14 +48,4 @@
 
 ## 2026-12-03 (เที่ยง)
 - Jin birthday ads across Bangkok: 30m billboard near Rajamangala, MBK, EM Sphere (StarNews) https://www.starnewskorea.com/en/music/2026/12/03/2026120307405740023
-
-## 2026-12-02 (เที่ยง)
-- 7 members depart Incheon for Bangkok, Dec 2 (StarNews) https://www.starnewskorea.com/en/music/2026/12/02/2026120210452530745
-- Billboard: tour video diary, JK & RM backstage birthdays (Billboard) https://www.billboard.com/music/music-news/bts-jung-kook-rm-birthdays-backstage-1236391870/
-- V 'nice' -> Kaohsiung bakery order rush, NT$500,000 donation (StarNews) https://www.starnewskorea.com/en/star/2026/12/01/2026120108213025976
-
-## 2026-12-01 (เที่ยง)
-- Billboard 2026 year-end: BTS No.1 Top Duo/Group & Global Excl. US Artists, No.18 Top Artists (StarNews) https://www.starnewskorea.com/en/music/2026/12/01/2026120113391480351
-- Jimin 'Who' 2.6B Spotify streams (StarNews) https://www.starnewskorea.com/en/music/2026/12/01/2026120108110117994
-- Jin birthday: Chinese fans 2,392 screens in 131 cities (StarNews) https://www.starnewskorea.com/en/music/2026/12/01/2026120108154341308
 
