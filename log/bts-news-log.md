@@ -1,5 +1,8 @@
 # BTS news log
 
+## 2026-12-17 (เที่ยง)
+- JK x CODE KUNST 'Love Is Blind' Melon weekly popularity award No.1, Dec wk2 (StarNews) https://www.starnewskorea.com/en/music/2026/12/16/2026121607200090306
+
 ## 2026-12-16 (เที่ยง)
 - JK x CODE KUNST 'Love Is Blind' Billboard Digital Song Sales No.1, Global 200 No.34 (StarNews) https://www.starnewskorea.com/en/music/2026/12/16/2026121611374690326
 - Billboard 25 Best K-Pop Songs 2026: 'Body to Body' No.1 (StarNews) https://www.starnewskorea.com/en/music/2026/12/15/2026121515423069676
