@@ -1267,15 +1267,30 @@ function ppShape(x,k,w,h){x.beginPath();
  if(k==0){const c=h*.28;x.moveTo(c,0);x.lineTo(w-c,0);x.lineTo(w,c);x.lineTo(w,h-c);x.lineTo(w-c,h);x.lineTo(c,h);x.lineTo(0,h-c);x.lineTo(0,c);x.closePath()}
  else if(k==1){x.ellipse(w/2,h/2,w/2,h/2,0,0,7)}
  else if(k==2){const n=22,R=h/2;for(let i=0;i<=n*2;i++){const a=i/(n*2)*Math.PI*2,r=i%2?R:R*.9;x.lineTo(w/2+Math.cos(a)*r*w/h,h/2+Math.sin(a)*r)}x.closePath()}
+ else if(k==5){const c=h*.55;x.moveTo(0,h/2);x.lineTo(c,0);x.lineTo(w-c,0);x.lineTo(w,h/2);x.lineTo(w-c,h);x.lineTo(c,h);x.closePath()}
+ else if(k==4){x.moveTo(0,h/2);x.lineTo(w*.25,0);x.lineTo(w*.75,0);x.lineTo(w,h/2);x.lineTo(w*.75,h);x.lineTo(w*.25,h);x.closePath()}
  else{const c=h*.1;x.moveTo(c,0);x.lineTo(w-c,0);x.arc(w,0,c,Math.PI,Math.PI/2,true);x.lineTo(w,h-c);x.arc(w,h,c,-Math.PI/2,Math.PI,true);x.lineTo(c,h);x.arc(0,h,c,0,-Math.PI/2,true);x.lineTo(0,c);x.arc(0,0,c,Math.PI/2,0,true);x.closePath()}}
 const ppStampCache={};
 function ppStamp(C,k){const key=C.city+'|'+C.country+'|'+k;if(ppStampCache[key])return ppStampCache[key];const rnd=ppSeed(key);
- const S=1,w=(k==2?300:370)*S,h=(k==2?300:210)*S;const o=document.createElement('canvas');o.width=w+20;o.height=h+20;const x=o.getContext('2d');x.translate(10,10);
+ const S=1,w=(k==2?300:k==4?350:k==5?430:370)*S,h=(k==2?300:k==4?300:k==5?190:210)*S;const o=document.createElement('canvas');o.width=w+20;o.height=h+20;const x=o.getContext('2d');x.translate(10,10);
  x.strokeStyle=PP_INK;x.fillStyle=PP_INK;x.lineWidth=5*S;ppShape(x,k,w,h);x.stroke();x.save();x.translate(w*.06,h*.06);x.scale(.88,.88);x.lineWidth=3*S;ppShape(x,k,w,h);x.stroke();x.restore();
- x.textAlign='center';x.font=`600 ${20*S}px DMMono`;x.fillText(C.country.toUpperCase().slice(0,20),w/2,h*.3);
+ x.textAlign='center';
+ if(k==5){x.font=`600 ${17*S}px DMMono`;x.fillText(C.country.toUpperCase().slice(0,22),w/2,h*.27);
+  x.setLineDash([3*S,6*S]);x.lineWidth=3*S;x.beginPath();x.moveTo(w*.2,h*.35);x.lineTo(w*.8,h*.35);x.moveTo(w*.2,h*.72);x.lineTo(w*.8,h*.72);x.stroke();x.setLineDash([]);
+  const nm=C.city.toUpperCase().replace(/ \(.*\)/,'');let fs=70*S;x.font=`700 ${fs}px BigSh`;while(x.measureText(nm).width>w*.56&&fs>18)x.font=`700 ${--fs}px BigSh`;x.fillText(nm,w/2,h*.535+fs*.34);
+  x.lineWidth=3*S;[w*.13,w*.87].forEach(cx=>{x.beginPath();x.arc(cx,h/2,7*S,0,7);x.stroke()});
+  x.font=`400 ${15*S}px DMMono`;x.fillText('*   •   *',w/2,h*.87)}
+ else if(k==4){x.font=`600 ${19*S}px DMMono`;x.fillText('• '+C.country.toUpperCase().slice(0,18)+' •',w/2,h*.27);
+  x.setLineDash([3*S,6*S]);x.lineWidth=3*S;x.beginPath();x.moveTo(w*.22,h*.35);x.lineTo(w*.78,h*.35);x.moveTo(w*.22,h*.73);x.lineTo(w*.78,h*.73);x.stroke();x.setLineDash([]);
+  const nm=C.city.toUpperCase().replace(/ \(.*\)/,'');const one=nm.split(' ');let lines=[nm];let fs=72*S;x.font=`700 ${fs}px BigSh`;
+  if(one.length>1&&x.measureText(nm).width>w*.6){const mid=Math.ceil(one.length/2);lines=[one.slice(0,mid).join(' '),one.slice(mid).join(' ')]}
+  const mw=()=>Math.max(...lines.map(l=>x.measureText(l).width));while((mw()>w*.6||(lines.length>1&&fs*1.65>h*.33))&&fs>20)x.font=`700 ${--fs}px BigSh`;
+  if(lines.length==1)x.fillText(lines[0],w/2,h*.54+fs*.34);else{const b1=h*.545-fs*.82+fs*.74;x.fillText(lines[0],w/2,b1);x.fillText(lines[1],w/2,b1+fs*.9)}
+  x.font=`400 ${17*S}px DMMono`;x.fillText('*   •   *',w/2,h*.85)}
+ else{x.font=`600 ${20*S}px DMMono`;x.fillText(C.country.toUpperCase().slice(0,20),w/2,h*.3);
  x.setLineDash([3*S,6*S]);x.lineWidth=3*S;x.beginPath();x.moveTo(w*.16,h*.37);x.lineTo(w*.84,h*.37);x.moveTo(w*.16,h*.67);x.lineTo(w*.84,h*.67);x.stroke();x.setLineDash([]);
  const nm=C.city.toUpperCase().replace(/ \(.*\)/,'');let fs=78*S;x.font=`700 ${fs}px BigSh`;while(x.measureText(nm).width>w*.72&&fs>20)x.font=`700 ${--fs}px BigSh`;x.fillText(nm,w/2,h*.52+fs*.34);
- x.font=`400 ${15*S}px DMMono`;x.fillText('★ BTS WORLD TOUR ★',w/2,h*.8);
+ x.font=`400 ${15*S}px DMMono`;x.fillText('★ BTS WORLD TOUR ★',w/2,h*.8);}
  x.globalCompositeOperation='destination-out';for(let i=0;i<2200;i++){x.globalAlpha=rnd()*.9;x.beginPath();x.arc(rnd()*w,rnd()*h,rnd()*2.2,0,7);x.fill()}
  ppStampCache[key]={c:o,url:o.toDataURL()};return ppStampCache[key]}
 function ppSpaced(x,t,cx,y,ls){const ws=[...t].map(ch=>x.measureText(ch).width);const tot=ws.reduce((a,b)=>a+b,0)+ls*(t.length-1);let px=cx-tot/2;x.textAlign='left';[...t].forEach((ch,i)=>{x.fillText(ch,px,y);px+=ws[i]+ls})}
@@ -1390,7 +1405,7 @@ function ppInit(){if(ppReady)return;ppB=ppStoreGet();if(!ppB||!Array.isArray(ppB
  $p('ppCity').onchange=ppFillDates;
  $p('ppDates').onclick=e=>{const b=e.target.closest('.ppchip');if(b){b.classList.toggle('on');ppAddState()}};
  $p('ppAdd').onclick=()=>{const c=PP_CITIES[+$p('ppCity').value];const ds=[...$p('ppDates').querySelectorAll('.ppchip.on')].map(b=>b.dataset.d);if(!c||!ds.length)return;
-  const all=ppB.pages.flat().length,pg=ppB.pages[ppCur],j=pg.length;pg.push({c:c.city,n:c.country,d:ds,k:all%4,x:50+((j*17)%30-15),y:30+((j*23)%45),r:Math.round((Math.random()-.5)*14)});ppSel=pg.length-1;
+  const all=ppB.pages.flat().length,pg=ppB.pages[ppCur],j=pg.length;pg.push({c:c.city,n:c.country,d:ds,k:all%6,x:50+((j*17)%30-15),y:30+((j*23)%45),r:Math.round((Math.random()-.5)*14)});ppSel=pg.length-1;
   $p('ppDates').querySelectorAll('.ppchip.on').forEach(b=>b.classList.remove('on'));ppAddState();ppSave(false);ppRender();gc('passport-stamp-'+c.city)};
  const rot=dv=>{if(ppSel<0)return;const s=ppB.pages[ppCur][ppSel];s.r=Math.max(-45,Math.min(45,s.r+dv));ppSave(false);ppRender()};
  $p('ppRL').onclick=()=>rot(-6);$p('ppRR').onclick=()=>rot(6);
