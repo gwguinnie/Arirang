@@ -1,5 +1,9 @@
 # BTS news log
 
+## 2026-12-18 (เที่ยง)
+- Singapore Day 1 sold-out opener, Singlish banter (Bandwagon) https://www.bandwagon.asia/articles/bts-make-a-triumphant-singapore-return-with-singlish-surprise-songs-plenty-of-swagger-gig-report
+- Surprise 2026-12-17 Singapore: Let Me Know, I'm Fine (Bandwagon / CNA via KhanList)
+
 ## 2026-12-17 (เที่ยง)
 - JK x CODE KUNST 'Love Is Blind' Melon weekly popularity award No.1, Dec wk2 (StarNews) https://www.starnewskorea.com/en/music/2026/12/16/2026121607200090306
 
@@ -44,11 +48,4 @@
 
 ## 2026-12-05 (เที่ยง)
 - Jin birthday donation 300M won to 3 hospitals (Korea Herald) https://www.koreaherald.com/article/10959214
-
-## 2026-12-04 (เที่ยง)
-- ARIRANG tour all-time top 10 grossing, $755.8M / 3.8M tickets (Korea Herald) https://koreaherald.com/article/10959254
-- Jin 34th birthday at Bangkok show, SUGA tiara (GMA News) https://www.gmanetwork.com/news/showbiz/showbizabroad/1011636/jin-of-bts-celebrates-34th-birthday-at-bangkok-show/story/
-
-## 2026-12-03 (เที่ยง)
-- Jin birthday ads across Bangkok: 30m billboard near Rajamangala, MBK, EM Sphere (StarNews) https://www.starnewskorea.com/en/music/2026/12/03/2026120307405740023
 
