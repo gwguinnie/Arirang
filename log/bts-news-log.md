@@ -1,5 +1,10 @@
 # BTS news log
 
+## 2026-12-19 (เที่ยง)
+- NME 50 Best Albums 2026: ARIRANG No.34; Google top trending comeback 2026 (StarNews) https://starnewskorea.com/en/music/2026/12/19/2026121907314946707
+- ARMY Madang at Jewel Changi Airport, Singapore (JoongAng Daily) https://www.koreajoongangdaily.com/entertainment/btss-army-madang-lands-at-singapores-changi-airport-for-three-days-of-festivities/13029528
+- (seen, not reported: Jimin 100M won scholarship donation, Soompi Dec 16)
+
 ## 2026-12-18 (เที่ยง)
 - Singapore Day 1 sold-out opener, Singlish banter (Bandwagon) https://www.bandwagon.asia/articles/bts-make-a-triumphant-singapore-return-with-singlish-surprise-songs-plenty-of-swagger-gig-report
 - Surprise 2026-12-17 Singapore: Let Me Know, I'm Fine (Bandwagon / CNA via KhanList)
