@@ -1,5 +1,9 @@
 # BTS news log
 
+## 2026-12-20 (เที่ยง)
+- BTS joint condolence statement for Jacky Liang, all 7 on Instagram (Korea Herald / AFP) https://www.koreaherald.com/article/10974838
+- (Singapore Dec 19 surprise songs not yet confirmed)
+
 ## 2026-12-19 (เที่ยง)
 - NME 50 Best Albums 2026: ARIRANG No.34; Google top trending comeback 2026 (StarNews) https://starnewskorea.com/en/music/2026/12/19/2026121907314946707
 - ARMY Madang at Jewel Changi Airport, Singapore (JoongAng Daily) https://www.koreajoongangdaily.com/entertainment/btss-army-madang-lands-at-singapores-changi-airport-for-three-days-of-festivities/13029528
@@ -50,7 +54,4 @@
 - Lisa at BTS Bangkok show, photo w/ Jung Kook & j-hope (StarNews) https://www.starnewskorea.com/en/star/2026/12/07/2026120707171141235
 - AAA 2026 Best Artist (singer), BIGHIT Kim Hyeon-jung Best Producer (StarNews) https://www.starnewskorea.com/en/music/2026/12/06/2026120617355498556
 - Spotify Wrapped 2026: BTS No.5 artist, ARIRANG No.2 album, Swim No.5 song (Korea Herald) https://www.koreaherald.com/article/10958031
-
-## 2026-12-05 (เที่ยง)
-- Jin birthday donation 300M won to 3 hospitals (Korea Herald) https://www.koreaherald.com/article/10959214
 
