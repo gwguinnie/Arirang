@@ -794,6 +794,10 @@ window.TOUR={
   "2026-12-17": [
    "Let Me Know",
    "I'm Fine"
+  ],
+  "2026-12-19": [
+   "Coffee",
+   "Blood Sweat & Tears"
   ]
  },
  "mainset": [
