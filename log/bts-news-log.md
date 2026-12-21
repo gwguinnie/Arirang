@@ -1,5 +1,9 @@
 # BTS news log
 
+## 2026-12-21 (เที่ยง)
+- Surprise 2026-12-20 Singapore: Outro: Propose, Intro: Skool Luv Affair, Just One Day (setlist.fm + BTS Concert Tracker) https://www.setlist.fm/setlist/bts/2026/national-stadium-singapore-singapore-2b746466.html
+- (Dec 19 surprise already added in data.js)
+
 ## 2026-12-20 (เที่ยง)
 - BTS joint condolence statement for Jacky Liang, all 7 on Instagram (Korea Herald / AFP) https://www.koreaherald.com/article/10974838
 - (Singapore Dec 19 surprise songs not yet confirmed)
