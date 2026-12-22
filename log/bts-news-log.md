@@ -1,5 +1,11 @@
 # BTS news log
 
+## 2026-12-22 (เที่ยง)
+- Gallup Korea 2026 singer of the year, ages 13-39: BTS No.1 22.6%, first in 4 yrs (Korea Daily / Digital Daily) https://en.koreadaily.com/bts-reclaims-no1-spot-after-4-years/
+- Run BTS 2.0 São Paulo special with Kaká, Dec 25 + Jan 1 (Asia Business Daily) https://view.asiae.co.kr/en/article/2026122209490924468
+- V's VLOG in Latin America on BANGTANTV, Dec 21 (Korea Daily) https://en.koreadaily.com/bts-v-vlog-latin-america-reason/
+- (Singapore Dec 22 show not yet held at time of run)
+
 ## 2026-12-21 (เที่ยง)
 - Surprise 2026-12-20 Singapore: Outro: Propose, Intro: Skool Luv Affair, Just One Day (setlist.fm + BTS Concert Tracker) https://www.setlist.fm/setlist/bts/2026/national-stadium-singapore-singapore-2b746466.html
 - (Dec 19 surprise already added in data.js)
@@ -53,9 +59,3 @@
 ## 2026-12-08 (เที่ยง)
 - Singapore flights Dec 16-23 +62%, hotels +49% (Korea Herald) https://www.koreaherald.com/article/10961394
 - Jimin 'I was happy' post after Bangkok shows (Korea Daily) https://en.koreadaily.com/bts-jimin-bangkok-concert-happy/
-
-## 2026-12-07 (เที่ยง)
-- Lisa at BTS Bangkok show, photo w/ Jung Kook & j-hope (StarNews) https://www.starnewskorea.com/en/star/2026/12/07/2026120707171141235
-- AAA 2026 Best Artist (singer), BIGHIT Kim Hyeon-jung Best Producer (StarNews) https://www.starnewskorea.com/en/music/2026/12/06/2026120617355498556
-- Spotify Wrapped 2026: BTS No.5 artist, ARIRANG No.2 album, Swim No.5 song (Korea Herald) https://www.koreaherald.com/article/10958031
-
