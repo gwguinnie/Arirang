@@ -1,6 +1,6 @@
 /* ARIRANG World Tour Tracker data. Edit the JSON below; keep it valid JSON. */
 window.TOUR={
- "updated": "2026-12-21",
+ "updated": "2026-12-23",
  "source_note": "Tour: Wikipedia/Live Nation. Surprise songs: btsboy.com, Wikipedia, Forbes.",
  "legs": [
   "Opening · Korea & Japan",
@@ -803,6 +803,10 @@ window.TOUR={
    "Outro: Propose",
    "Intro: Skool Luv Affair",
    "Just One Day"
+  ],
+  "2026-12-22": [
+   "My Universe",
+   "Spring Day"
   ]
  },
  "mainset": [

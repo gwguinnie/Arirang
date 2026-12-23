@@ -1,5 +1,12 @@
 # BTS news log
 
+## 2026-12-23 (เที่ยง)
+- Surprise 2026-12-22 Singapore: My Universe, Spring Day (KpopStarz citing CNA + BTS Concert Tracker) https://www.kpopstarz.com/articles/323675/20261222/bts-singapore-concert-setlist-my-universe-spring-day.htm
+- IShowSpeed opens final Singapore show (Korea Herald) https://www.koreaherald.com/article/10978426
+- ARIRANG Billboard 200 39th week, No.81; SWIM Global 200 No.65; Love Is Blind No.53 (StarNews) https://www.starnewskorea.com/star/2026/12/23/2026122307224783446
+- Jimin 'Like Crazy' 1.5B Spotify streams (Korea Herald) https://www.koreaherald.com/article/10978440
+- All 7 return to Korea via Incheon, Christmas greeting (StarNews) https://www.starnewskorea.com/music/2026/12/23/2026122309520183773
+
 ## 2026-12-22 (เที่ยง)
 - Gallup Korea 2026 singer of the year, ages 13-39: BTS No.1 22.6%, first in 4 yrs (Korea Daily / Digital Daily) https://en.koreadaily.com/bts-reclaims-no1-spot-after-4-years/
 - Run BTS 2.0 São Paulo special with Kaká, Dec 25 + Jan 1 (Asia Business Daily) https://view.asiae.co.kr/en/article/2026122209490924468
@@ -55,7 +62,3 @@
 - Jin KDOL Nov monthly No.1 + Dec 4 daily + wk49 (StarNews) https://www.starnewskorea.com/en/music/2026/12/09/2026120907013950579
 - Jimin Weverse live mental health message, 3.7M viewers (StarNews) https://www.starnewskorea.com/en/music/2026/12/09/2026120908495623823
 - Straits Times weeklong BTS special (Sports Kyunghyang) https://sports.khan.co.kr/en/article/202612070829007
-
-## 2026-12-08 (เที่ยง)
-- Singapore flights Dec 16-23 +62%, hotels +49% (Korea Herald) https://www.koreaherald.com/article/10961394
-- Jimin 'I was happy' post after Bangkok shows (Korea Daily) https://en.koreadaily.com/bts-jimin-bangkok-concert-happy/
