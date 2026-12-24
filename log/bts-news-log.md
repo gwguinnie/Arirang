@@ -1,5 +1,11 @@
 # BTS news log
 
+## 2026-12-24 (เที่ยง)
+- JK all 19 original tracks on Global Excl. US; Love Is Blind Global 200 No.53, Excl. US No.22 (StarNews) https://www.starnewskorea.com/en/music/2026/12/24/2026122407180776352
+- V 50M Wikipedia page views, first K-pop artist (StarNews) https://www.starnewskorea.com/en/music/2026/12/24/2026122407092838337
+- Melon 2026 year-end review, ARIRANG No.1 within an hour (JoongAng Daily) https://www.koreajoongangdaily.com/entertainment/thats-a-wrap-ateez-triples-its-listeners-bts-and-big-bang-race-to-no-1-in-melons-yearend-review/13038997
+- Jakarta GBK traffic plan, Dec 26/27/29, ~60,000/day (Suara) https://www.suara.com/news/2026/12/23/171507/konser-bts-di-gbk-akses-dibatasi-pukul-0500-2200-wib-hindari-5-jalan-ini-dan-cek-rute-lain
+
 ## 2026-12-23 (เที่ยง)
 - Surprise 2026-12-22 Singapore: My Universe, Spring Day (KpopStarz citing CNA + BTS Concert Tracker) https://www.kpopstarz.com/articles/323675/20261222/bts-singapore-concert-setlist-my-universe-spring-day.htm
 - IShowSpeed opens final Singapore show (Korea Herald) https://www.koreaherald.com/article/10978426
@@ -52,13 +58,3 @@
 ## 2026-12-11 (เที่ยง)
 - Bandsintown K-pop ticket clicks +210%, BTS 55% of increase (StarNews) https://www.starnewskorea.com/en/music/2026/12/10/2026121017420773278
 
-## 2026-12-10 (เที่ยง)
-- Jimin 'Who' Spotify Korea 2026 year-end No.1 3rd year (StarNews) https://www.starnewskorea.com/en/music/2026/12/10/2026121007330274587
-- Billboard 2026 year-end Top Tours No.1, $586.3M/48 shows (StarNews) https://www.starnewskorea.com/en/music/2026/12/09/2026120914032778168
-- Genius Top Artists 2026 only Korean act; ARIRANG No.2 Germany year-end (StarNews) https://www.starnewskorea.com/en/music/2026/12/09/2026120907115459779
-- RM condolences for Jackie Liang (StarNews) https://www.starnewskorea.com/en/star/2026/12/09/2026120915533322293
-
-## 2026-12-09 (เที่ยง)
-- Jin KDOL Nov monthly No.1 + Dec 4 daily + wk49 (StarNews) https://www.starnewskorea.com/en/music/2026/12/09/2026120907013950579
-- Jimin Weverse live mental health message, 3.7M viewers (StarNews) https://www.starnewskorea.com/en/music/2026/12/09/2026120908495623823
-- Straits Times weeklong BTS special (Sports Kyunghyang) https://sports.khan.co.kr/en/article/202612070829007
