@@ -1,5 +1,13 @@
 # BTS news log
 
+## 2026-12-25 (เที่ยง)
+- Jin BESTIDOL men's weekly No.1, Dec wk3, first time (StarNews) https://www.starnewskorea.com/music/2026/12/25/2026122506364114318
+- Jimin x IShowSpeed backstage video, reposted by Jimin (StarNews) https://www.starnewskorea.com/music/2026/12/25/2026122505595295176
+- Jakarta 180,000 fans expected, 12 purple landmarks, 360-degree stage (Jakarta Globe) https://jakartaglobe.id/lifestyle/bts-fever-hits-jakarta-as-180000-fans-prepare-for-arirang-concerts
+- (Jakarta Dec 26 show not yet held at time of run)
+- (seen, not reported: JK "My You" 200M / 15 tracks, already covered in Nov; ABS-CBN "Euphoria" vs "Gangnam Style" is a 2021 record; AP top albums is from Nov 27; Boxscore best attendance month is October data, reported early Dec)
+- (seen, not on site: Bangkok Dec 5 screen failure, 1,000+ complaints to Thailand Consumers Council against organizer; Dec 23 meeting outcome unknown) https://sports.khan.co.kr/en/article/202612231455017/
+
 ## 2026-12-24 (เที่ยง)
 - JK all 19 original tracks on Global Excl. US; Love Is Blind Global 200 No.53, Excl. US No.22 (StarNews) https://www.starnewskorea.com/en/music/2026/12/24/2026122407180776352
 - V 50M Wikipedia page views, first K-pop artist (StarNews) https://www.starnewskorea.com/en/music/2026/12/24/2026122407092838337
