@@ -1561,6 +1561,7 @@ function jcSetup(msg){const el=document.getElementById('jc');JC.stops=JC.book?jc
  <h2>MY ARIRANG<br><em>JOURNEY CLIP</em></h2><p class="sub">your stamps become a 9:16 clip for your story · add photos or clips to any show (optional)</p>
  <div class="idr"><input id="jcId" value="${jcEsc(JC.book&&JC.book.id||'')}" placeholder="ARMY-XXXXXX" autocomplete="off" autocapitalize="characters" aria-label="Passport ID"><button type="button" id="jcLoad">LOAD</button></div>
  ${msg?`<div class="warn">${jcEsc(msg)}</div>`:''}
+ ${/Instagram|FBAN|FBAV|Line\/|Twitter|TikTok|musical_ly|Bytedance/i.test(navigator.userAgent)?'<div class="warn">You are inside an app browser — videos may not open here. Tap ⋯ → Open in browser (Safari / Chrome)</div>':''}
  <div class="lab">1 · WHERE DO YOU LIVE? 🏠</div>
  ${JC.pick==='home'?jcPicker('home',JC.pickQ):`<button type="button" class="pick" id="jcHome">${H?'🏠 '+jcEsc(H.c)+', '+jcEsc(H.n):'choose your city'}<b>▾</b></button>`}
  <div class="lab">2 · HOW YOUR PHOTOS SHOW</div>
@@ -1592,11 +1593,13 @@ function jcSetup(msg){const el=document.getElementById('jc');JC.stops=JC.book?jc
 function jcAddFile(s,f){const url=URL.createObjectURL(f),m=JC.media[s.key]=JC.media[s.key]||[];if(m.length>=s.dates.length)return jcSetup();
  if(f.type.startsWith('image/')){const im=new Image();im.onload=()=>{m.push({type:'i',el:im,thumb:url,len:2});jcSetup()};im.onerror=()=>jcSetup('Could not open that photo');im.src=url;return}
  if(!f.type.startsWith('video/'))return jcSetup('Please choose a photo or a video');
- const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=url;
- v.onloadedmetadata=()=>{const dur=v.duration||0;const x={type:'v',el:v,url,dur,start:0,len:Math.min(2.5,Math.max(.5,dur)),thumb:''};
+ const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';
+ let gone=false;const fail=why=>{if(gone)return;gone=true;jcSetup(why||'Could not open that video here — try opening this page in Safari or Chrome')};const to=setTimeout(()=>fail(),12000);
+ v.onloadedmetadata=()=>{clearTimeout(to);const dur=isFinite(v.duration)?v.duration:0;if(!dur)return fail();const x={type:'v',el:v,url,dur,start:0,len:Math.min(2.5,Math.max(.5,dur)),thumb:''};
   const snap=()=>{try{const c=document.createElement('canvas');c.width=120;c.height=120;const k=Math.min(v.videoWidth,v.videoHeight);c.getContext('2d').drawImage(v,(v.videoWidth-k)/2,(v.videoHeight-k)/2,k,k,0,0,120,120);x.thumb=c.toDataURL('image/jpeg',.7)}catch(e){}};
-  v.onseeked=()=>{v.onseeked=null;snap();m.push(x);if(dur>3.05)jcTrim(s,x);else jcSetup()};v.currentTime=Math.min(.5,dur/2)};
- v.onerror=()=>jcSetup('Could not open that video on this phone')}
+  const fin=()=>{if(gone)return;gone=true;v.onseeked=null;snap();m.push(x);if(dur>3.05)jcTrim(s,x);else jcSetup()};
+  v.onseeked=fin;setTimeout(fin,3000);try{v.currentTime=Math.min(.5,dur/2)}catch(e){fin()}};
+ v.onerror=()=>{clearTimeout(to);fail('This browser can’t play that video format — try Safari (iPhone) or Chrome, or use a photo')};v.src=url;try{v.load()}catch(e){}}
 function jcTrim(s,x){const el=document.getElementById('jc');let len=x.dur<2?x.dur:(x.len>=2?x.len:2.5);
  el.innerHTML=`<div class="in"><div class="top"><span>${jcEsc(s.c.toUpperCase())} · ${jcDates(s.dates)}</span><button type="button" id="jcB" aria-label="Back">‹</button></div>
  <h2>TRIM <em>YOUR CLIP</em></h2><p class="sub">drag along the bar to pick your moment · up to 3 seconds</p>
@@ -1619,23 +1622,32 @@ function jcPlan(stops){const D=d3.geoDistance,segs=[],legs=[],H=JC.home,full=JC.
  const add=(type,dur,o)=>{const s=Object.assign({type,t0:t,dur},o);segs.push(s);t+=dur;return s};
  const pts=stops.map(s=>s.ll).concat(H?[H.ll]:[]),ovC=d3.geoCentroid({type:'MultiPoint',coordinates:pts});let ang=0;pts.forEach(p=>ang=Math.max(ang,D(ovC,p)));
  const ovS=ang+.15>=Math.PI/2?420:Math.min(JCZ,Math.max(420,430/Math.sin(Math.max(.08,ang+.15))));
- const fly=(a,b,to,fast)=>{const ag=D(a.ll,b.ll);if(ag<.004)return;legs.push([a.ll,b.ll]);add('fly',Math.min(3.2,Math.max(1.1,1+ag*1.6))*(fast?.75:1),{a:a.ll,b:b.ll,ag,to,leg:legs.length-1})};
+ const fly=(a,b,to,fast)=>{const ag=D(a.ll,b.ll);if(ag<.004)return;legs.push([a.ll,b.ll]);add('fly',Math.min(2,Math.max(.75,.6+ag*.9))*(fast?.8:1),{a:a.ll,b:b.ll,ag,to,leg:legs.length-1})};
  add('intro',2.6);let at;
  if(H){add('zoom',1.4,{a:ovC,b:H.ll,sa:ovS,sb:JCZ,first:true});add('home',1.1,{start:true});at={ll:H.ll}}
  else{add('zoom',1.4,{a:ovC,b:stops[0].ll,sa:ovS,sb:JCZ,first:true});at={ll:stops[0].ll}}
  stops.forEach((s,k)=>{fly(at,s,{kind:'stop',k});
   const m=JC.media[s.key]||[],lens=m.map(x=>x.type==='v'?x.len:2);let show=0,items=[];
-  if(m.length){if(full){let o=.35;m.forEach((x,j)=>{items.push({x,off:o,len:lens[j]});o+=lens[j]});show=o-.35}else{show=Math.max(...lens);m.forEach((x,j)=>items.push({x,off:.2,len:lens[j]}))}}
-  const morph=m.length?(full?.65:.5):0;add('arrive',(m.length?.35+show+morph:.35)+.7+.45,{k,m,items,show,morph,full,legs:legs.length});at=s;
+  if(m.length){let o=.35;m.forEach((x,j)=>{items.push({x,off:o,len:lens[j]});o+=lens[j]});show=o-.35}
+  const morph=m.length?(full?.65:.5):0;const ar=add('arrive',(m.length?.35+show+morph:.35)+.7+.45,{k,m,items,show,morph,full,legs:legs.length});s.tStamp=ar.t0+(m.length?.35+show+morph:.35);at=s;
   const last=k===stops.length-1,a=JC.after[s.key]||{t:H?'home':'next'};
   if(last){if(H&&D(s.ll,H.ll)>=.004){fly(s,H,{kind:'home'},true);add('home',.9,{legs:legs.length})}return}
   if(a.t==='home'&&H&&D(s.ll,H.ll)>=.004&&D(stops[k+1].ll,H.ll)>=.004){fly(s,H,{kind:'home'},true);add('home',.7,{legs:legs.length});at={ll:H.ll}}
   else if(a.t==='via'&&a.c){fly(s,a.c,{kind:'via',p:a.c},true);add('via',.6,{p:a.c,legs:legs.length});at=a.c}});
  add('zoom',1.4,{a:at.ll,b:ovC,sa:JCZ,sb:ovS,out:true,legs:legs.length});add('sum',3.8,{legs:legs.length});
  stops.forEach((s,k)=>{const sg=segs.find(g=>g.type==='arrive'&&g.k===k);s.tEnd=sg.t0+sg.dur});
- let km=0;legs.forEach(([a,b])=>km+=D(a,b)*6371);
+ let km=0;legs.forEach(([a,b])=>km+=D(a,b)*6371);const arcs=legs.map(([a,b])=>jcArc(a,b)),grp={},offs=legs.map(([a,b],i)=>{const ka=a.map(v=>v.toFixed(2)).join(),kb=b.map(v=>v.toFixed(2)).join(),key=ka<kb?ka+'|'+kb:kb+'|'+ka;(grp[key]=grp[key]||[]).push(i);return{key,rev:ka>kb}});
+ legs.forEach((_,i)=>{const o=offs[i],g=grp[o.key],n=g.length,j=g.indexOf(i);o.px=n<2?0:(j-(n-1)/2)*(n===2?2:1)*JCOFF*(o.rev?-1:1)});const flys=segs.filter(g=>g.type==='fly');
  const vias=[];Object.values(JC.after).forEach(a=>{if(a.t==='via'&&a.c)vias.push(a.c)});
- return{segs,legs,total:t,ovC,ovS,km,vias}}
+ return{segs,legs,arcs,offs:offs.map(o=>o.px),flys,total:t,ovC,ovS,km,vias}}
+function jcV(ll){const l=ll[0]*Math.PI/180,p=ll[1]*Math.PI/180;return[Math.cos(p)*Math.cos(l),Math.cos(p)*Math.sin(l),Math.sin(p)]}
+function jcLL(v){const r=Math.hypot(v[0],v[1],v[2]);return[Math.atan2(v[1],v[0])*180/Math.PI,Math.asin(v[2]/r)*180/Math.PI]}
+function jcArc(a,b){return d3.geoInterpolate(a,b)}
+// legs between the same two places bow apart a little in the middle (same start & end), others are plain great circles
+const JCOFF=10;
+function jcLeg(x,pr,center,f,e0,e1,off){const n=Math.max(2,Math.ceil((e1-e0)*80)),P=[];for(let i=0;i<=n;i++){const t=e0+(e1-e0)*i/n,ll=f(t);P.push({t,q:pr(ll),v:d3.geoDistance(ll,center)<1.55})}
+ x.beginPath();let pen=false;P.forEach((p,i)=>{if(!p.v){pen=false;return}const A=P[Math.max(0,i-1)].q,B=P[Math.min(n,i+1)].q,dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1,k=off*Math.sin(Math.PI*p.t);
+  const X=p.q[0]-dy/l*k,Y=p.q[1]+dx/l*k;if(pen)x.lineTo(X,Y);else x.moveTo(X,Y);pen=true});x.stroke()}
 function jcEase(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
 function jcBack(t){const c=1.70158,c3=c+1;return 1+c3*Math.pow(t-1,3)+c*Math.pow(t-1,2)}
 function jcMake(){if(JC.busy)return;const stops=JC.stops;if(!stops.length)return;const el=document.getElementById('jc');
@@ -1677,8 +1689,8 @@ function jcFrame(x,plan,stops,t){const segs=plan.segs,si=Math.max(0,segs.findInd
  let center=plan.ovC,scale=plan.ovS,plane=null,partial=null,arrK=-1,legsDone=seg.legs||0;
  const lerpLog=(a,b,e)=>Math.exp(Math.log(a)+(Math.log(b)-Math.log(a))*e);
  if(seg.type==='zoom'){const e=jcEase(u);center=d3.geoInterpolate(seg.a,seg.b)(e);scale=lerpLog(seg.sa,seg.sb,e);if(seg.first)legsDone=0}
- else if(seg.type==='fly'){const e=jcEase(u),ip=d3.geoInterpolate(seg.a,seg.b);center=ip(e);
-  const mid=Math.min(JCZ,Math.max(420,620/Math.max(.05,seg.ag)));scale=lerpLog(JCZ,mid,Math.sin(Math.PI*e));partial={ip,e};plane={at:ip(e),next:ip(Math.min(1,e+.01))};legsDone=seg.leg}
+ else if(seg.type==='fly'){const e=jcEase(u),ip=plan.arcs[seg.leg];center=ip(e);
+  const mid=Math.min(JCZ,Math.max(420,620/Math.max(.05,seg.ag)));scale=lerpLog(JCZ,mid,Math.sin(Math.PI*e));partial={ip,e};plane={at:ip(e),next:ip(Math.min(1,e+.01)),k:plan.offs[seg.leg]*Math.sin(Math.PI*e)};legsDone=seg.leg}
  else if(seg.type==='arrive'){center=stops[seg.k].ll;scale=JCZ;arrK=seg.k}
  else if(seg.type==='home'){center=H.ll;scale=JCZ}
  else if(seg.type==='via'){center=seg.p.ll;scale=JCZ}
@@ -1689,10 +1701,8 @@ function jcFrame(x,plan,stops,t){const segs=plan.segs,si=Math.max(0,segs.findInd
  x.beginPath();pa(d3.geoGraticule10());x.lineWidth=1.2;x.strokeStyle=JCG2;x.stroke();
  x.beginPath();pa(JC.land);x.fillStyle=JCK;x.fill();
  x.lineJoin='round';x.strokeStyle=JCRED;
- for(let i=0;i<legsDone;i++){const[a,b]=plan.legs[i];x.beginPath();pa({type:'LineString',coordinates:d3.range(41).map(k=>d3.geoInterpolate(a,b)(k/40))});x.lineWidth=7;x.stroke()}
- if(partial){const done=[],rest=[];for(let i=0;i<=40;i++){const v=i/40;(v<=partial.e?done:rest).push(partial.ip(v))}done.push(partial.ip(partial.e));rest.unshift(partial.ip(partial.e));
-  if(done.length>1){x.beginPath();pa({type:'LineString',coordinates:done});x.lineWidth=7;x.stroke()}
-  if(rest.length>1){x.beginPath();pa({type:'LineString',coordinates:rest});x.lineWidth=5;x.setLineDash([14,12]);x.stroke();x.setLineDash([])}}
+ x.lineCap='round';for(let i=0;i<legsDone;i++){x.lineWidth=7;jcLeg(x,pr,center,plan.arcs[i],0,1,plan.offs[i])}
+ if(partial){const po=plan.offs[seg.leg];x.lineWidth=7;jcLeg(x,pr,center,partial.ip,0,partial.e,po);x.lineCap='butt';x.lineWidth=5;x.setLineDash([14,12]);jcLeg(x,pr,center,partial.ip,partial.e,1,po);x.setLineDash([])}x.lineCap='butt';
  const vis=ll=>d3.geoDistance(ll,center)<1.45,rb=Math.max(16,Math.min(46,46*scale/JCZ));
  plan.vias.forEach(p=>{if(!vis(p.ll))return;const q=pr(p.ll);x.beginPath();x.arc(q[0],q[1],Math.max(7,rb*.3),0,7);x.fillStyle='#fff';x.fill();x.lineWidth=4;x.strokeStyle=JCRED;x.stroke()});
  const target=seg.type==='fly'&&seg.to.kind==='stop'?seg.to.k:(seg.type==='zoom'&&seg.first&&!H?0:-1);
@@ -1700,9 +1710,9 @@ function jcFrame(x,plan,stops,t){const segs=plan.segs,si=Math.max(0,segs.findInd
   if(t>=s.tEnd||seg.type==='sum'||seg.out){jcMiniStamp(x,q[0],q[1],rb,s);return}
   const nxt=k===target;x.beginPath();x.arc(q[0],q[1],nxt?15:11,0,7);x.fillStyle=nxt?JCRED:'#fff';x.fill();x.lineWidth=5;x.strokeStyle=JCK;x.stroke()});
  if(H&&vis(H.ll)){const q=pr(H.ll);jcHouse(x,q[0],q[1],Math.max(22,Math.min(40,40*scale/JCZ)))}
- if(plane){const a=pr(plane.at),b=pr(plane.next);if(a&&b)jcPlane(x,a[0],a[1],Math.atan2(b[1]-a[1],b[0]-a[0]))}
+ if(plane){const a=pr(plane.at),b=pr(plane.next);if(a&&b){const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;jcPlane(x,a[0]-dy/l*plane.k,a[1]+dx/l*plane.k,Math.atan2(dy,dx))}}
  if(seg.type==='arrive')(seg.full?jcArriveFull:jcArrive)(x,seg,stops[seg.k],t-seg.t0,rb);
- jcBands(x,plan,stops,seg,u)}
+ jcBands(x,plan,stops,seg,u,t)}
 function jcHouse(x,cx,cy,r){x.save();x.translate(cx,cy);x.beginPath();x.arc(0,0,r,0,7);x.fillStyle=JCK;x.fill();x.lineWidth=Math.max(3,r*.12);x.strokeStyle='#fff';x.stroke();
  const k=r/40;x.scale(k,k);x.fillStyle='#fff';x.beginPath();x.moveTo(-20,2);x.lineTo(0,-18);x.lineTo(20,2);x.lineTo(14,2);x.lineTo(14,20);x.lineTo(-14,20);x.lineTo(-14,2);x.closePath();x.fill();x.fillStyle=JCK;x.fillRect(-5,8,10,12);x.restore()}
 function jcPlane(x,px,py,ang){x.save();x.translate(px,py);x.rotate(ang);x.scale(2.8,2.8);x.beginPath();
@@ -1732,9 +1742,13 @@ function jcStampEnd(x,s,p,rb){const px=JCW/2,py=JCY,MX=px+40,MY=py-300,MR=230;
 function jcThunk(x,s,k){const px=JCW/2,py=JCY,MX=px+40,MY=py-300,MR=230,sc=1.25-.25*jcEase(k);jcTail(x,px,py,MX,MY,MR);jcStamp(x,MX,MY,MR*sc,s,-.12);x.beginPath();x.arc(MX,MY,MR*sc,0,7);x.lineWidth=12;x.strokeStyle='#fff';x.stroke();jcT(x,'THUNK!',48,'c',JCRED,MX,MY-MR-40,'center',3)}
 function jcArrive(x,seg,s,lt,rb){const px=JCW/2,py=JCY,MX=px+40,MY=py-300,MR=230,m=seg.m,n=m.length;let p=lt;const F=jcFan(n);
  x.beginPath();x.arc(px,py,16,0,7);x.fillStyle=JCRED;x.fill();x.lineWidth=5;x.strokeStyle=JCK;x.stroke();
- if(n){if(p<.35+seg.show){const e=jcBack(Math.min(1,p/.35));F.forEach(([dx,dy,r],j)=>{const bx=px+dx*e,by=py+dy*e,rr=Math.max(1,r*e);jcTail(x,px,py,bx,by,rr);jcCover(x,m[j].el,bx,by,rr);
+ if(n){if(p<.35+seg.show){const e=jcBack(Math.min(1,p/.35));let a=0;seg.items.forEach((it,j)=>{if(lt>=it.off)a=j});
+   const draw=j=>{const[dx,dy,r]=F[j],on=j===a&&p>=.35,k=n>1&&!on&&p>=.35?.82:1,bx=px+dx*e,by=py+dy*e,rr=Math.max(1,r*e*k);jcTail(x,px,py,bx,by,rr);jcCover(x,m[j].el,bx,by,rr);
+     if(n>1&&!on&&p>=.35){x.beginPath();x.arc(bx,by,rr,0,7);x.fillStyle='rgba(255,255,255,.55)';x.fill()}
      x.beginPath();x.arc(bx,by,rr,0,7);x.lineWidth=12;x.strokeStyle='#fff';x.stroke();
-     if(p>=.35){const pr=Math.min(1,(p-.35)/seg.show);x.beginPath();x.arc(bx,by,rr+16,0,7);x.lineWidth=6;x.strokeStyle=JCG2;x.stroke();x.beginPath();x.arc(bx,by,rr+16,-Math.PI/2,-Math.PI/2+Math.PI*2*pr);x.lineWidth=8;x.strokeStyle=JCRED;x.lineCap='round';x.stroke();x.lineCap='butt'}});return}
+     if(on){const it=seg.items[j],pr=Math.min(1,(lt-it.off)/it.len);x.beginPath();x.arc(bx,by,rr+16,0,7);x.lineWidth=6;x.strokeStyle=JCG2;x.stroke();x.beginPath();x.arc(bx,by,rr+16,-Math.PI/2,-Math.PI/2+Math.PI*2*pr);x.lineWidth=8;x.strokeStyle=JCRED;x.lineCap='round';x.stroke();x.lineCap='butt';
+      if(n>1)jcT(x,(j+1)+' / '+n,28,'m',JCK,bx,by+rr+58,'center',3)}};
+   F.forEach((_,j)=>{if(j!==a)draw(j)});draw(a);return}
   p-=.35+seg.show;if(p<.5){if(p<.25){const e=jcEase(p/.25);F.forEach(([dx,dy,r],j)=>{const bx=px+dx+(MX-px-dx)*e,by=py+dy+(MY-py-dy)*e,rr=r+(MR-r)*e;jcTail(x,px,py,bx,by,rr);jcCover(x,m[j].el,bx,by,rr);x.beginPath();x.arc(bx,by,rr,0,7);x.lineWidth=12;x.strokeStyle='#fff';x.stroke()});return}
    jcThunk(x,s,(p-.25)/.25);return}
   p-=.5}
@@ -1754,11 +1768,16 @@ function jcArriveFull(x,seg,s,lt,rb){const px=JCW/2,py=JCY,MX=px+40,MY=py-300,MR
  if(p<.4){const e=jcEase(p/.4),R=1150+(MR-1150)*e,cx=px+(MX-px)*e,cy=py+(MY-py)*e;full(last,R,cx,cy);if(e>.5){x.beginPath();x.arc(cx,cy,R,0,7);x.lineWidth=12;x.strokeStyle='#fff';x.stroke()}return}
  p-=.4;if(p<.25){jcThunk(x,s,p/.25);return}
  jcStampEnd(x,s,p-.25,rb)}
-function jcBands(x,plan,stops,seg,u){const N=stops.length,P='rgba(243,240,235,.94)',span=jcSpan(stops),H=JC.home;
+function jcStats(x,plan,stops,t){const done=stops.filter(s=>t>=s.tStamp);let km=0;
+ plan.flys.forEach(f=>{const ln=f.ag*6371;if(t>=f.t0+f.dur)km+=ln;else if(t>f.t0)km+=ln*jcEase((t-f.t0)/f.dur)});
+ const sh=done.reduce((a,s)=>a+s.dates.length,0),ci=new Set(done.map(s=>s.c+'|'+s.n)).size,co=new Set(done.map(s=>s.n)).size;
+ [[sh,'SHOWS'],[ci,'CITIES'],[co,'COUNTRIES'],[Math.round(km).toLocaleString('en-US'),'KM FLOWN']].forEach(([v,l],k)=>{const X=60+k*245,Y=1790;
+  x.fillStyle=k===3?JCRED:JCK;x.fillRect(X,Y,225,95);jcT(x,String(v),50,'c',JCPAP,X+16,Y+54,'left',0,195);jcT(x,l,16,'m',k===3?JCK:JCG2,X+17,Y+80,'left',3)})}
+function jcBands(x,plan,stops,seg,u,t){const N=stops.length,P='rgba(243,240,235,.94)',span=jcSpan(stops),H=JC.home;
  const shows=stops.reduce((a,s)=>a+s.dates.length,0),cities=new Set(stops.map(s=>s.c+'|'+s.n)).size,countries=new Set(stops.map(s=>s.n)).size;
  const top=(h,right)=>{x.fillStyle=P;x.fillRect(0,0,JCW,h);x.fillStyle=JCK;x.fillRect(0,h,JCW,5);jcT(x,'MY ARIRANG JOURNEY',30,'m',JCK,60,160,'left',6);jcT(x,right,30,'m',JCRED,1020,160,'right',4)};
  const bot=h=>{x.fillStyle=P;x.fillRect(0,JCH-h,JCW,h);x.fillStyle=JCK;x.fillRect(0,JCH-h-5,JCW,5)};
- const line=(lab,big,sub,right)=>{bot(350);jcT(x,lab,32,'m',JCRED,60,1630,'left',5);jcT(x,big,112,'c',JCK,56,1735,'left',1,right?700:960);jcT(x,sub,30,'m',JCG,62,1785,'left',3,960);if(right)jcT(x,right,56,'c',JCRED,1020,1735,'right',2)};
+ const line=(lab,big,sub,right)=>{bot(350);jcT(x,lab,30,'m',JCRED,60,1612,'left',5);jcT(x,big,100,'c',JCK,56,1705,'left',1,right?700:960);jcT(x,sub,26,'m',JCG,62,1752,'left',3,960);if(right)jcT(x,right,52,'c',JCRED,1020,1705,'right',2);jcStats(x,plan,stops,t)};
  const city=(lab,s,extra,right)=>line(lab,s.c.toUpperCase(),s.n.toUpperCase()+' · '+jcDates(s.dates)+(extra||''),right);
  const stopNo=k=>'STOP '+String(k+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
  const km=ag=>'+'+Math.round(ag*6371).toLocaleString('en-US')+' KM';
