@@ -499,6 +499,12 @@ nav.tabs a.pptab{border-color:#ee1d3e;color:#ee1d3e}nav.tabs a.pptab.on{backgrou
           <div class="ppnote">keep your ID — open it on any phone to keep stamping</div></div>
         <div class="ppnote" id="ppLocal">your passport is saved on this phone & browser</div>
       </div></div>
+    <div class="win" id="jcWin" hidden><div class="bar"><span>journey_clip.exe</span><span class="btns"><i>–</i><i>▢</i><i class="x">×</i></span></div>
+      <div class="body ppbody">
+        <div class="pplab">MY ARIRANG JOURNEY</div>
+        <div class="ppnote" style="text-align:left;margin:0 0 10px">turn your stamps into a 9:16 clip for your story — a plane flies to every show you went to, with your own photos &amp; clips ✈</div>
+        <button type="button" class="ppbig" id="jcOpenBtn">✈ MAKE MY JOURNEY CLIP</button>
+      </div></div>
     </div>
   </section>
   <section class="view ths locked" id="v-thseats">
@@ -1443,6 +1449,232 @@ function route(){const h=location.hash.slice(1);const v=VIEWS_OK.includes(h)&&!(
 window.addEventListener('hashchange',()=>{route();gc('tab-'+(VIEWS_OK.includes(location.hash.slice(1))?location.hash.slice(1):'tour'))});
 renderHero();renderStops();renderSongStats();renderAlbums();renderNews();initTicket();initRandom();if(GIVEAWAY_ON)document.querySelector('a.gvtab').hidden=false;renderJinDay();document.getElementById('gvbox')?.addEventListener('click',e=>{const a=e.target.closest('a[data-gv]');if(a)gc('giveaway-'+a.dataset.gv)});route();{const h=location.hash.slice(1);if(h&&h!=='tour'&&VIEWS_OK.includes(h))gcLater('tab-'+h)}
   {const b=document.getElementById('jdshow');if(b)b.onclick=()=>{document.getElementById('jdgate').style.display='none';const m=document.getElementById('jdmsg');m.style.display='';gc('jinday-show-map');jdLoad()}}renderMap();
+
+/* ---------- MY ARIRANG JOURNEY clip (journey_clip.exe) ---------- */
+const JC_ON=/[?&]clip=1\b/.test(location.search); // test flag — set true to show to everyone
+const JC_LIBS=['https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js','https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js','https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js'];
+const JC_LAND='https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json';
+const JC={book:null,stops:[],media:{},land:null,busy:false};
+const JCW=1080,JCH=1920,JCY=880,JCZ=1900,JCK='#141010',JCRED='#ee1d3e',JCPAP='#f3f0eb',JCG='#8a8580',JCG2='#d9d4cd';
+const JCM=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+function jcLoadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('load '+src));document.head.appendChild(s)})}
+async function jcLibs(){if(JC.land)return;for(const u of JC_LIBS){if(u.includes('d3-array')&&window.d3&&d3.range)continue;if(u.includes('d3-geo')&&window.d3&&d3.geoPath)continue;if(u.includes('topojson')&&window.topojson)continue;await jcLoadScript(u)}
+ const w=await fetch(JC_LAND).then(r=>{if(!r.ok)throw new Error('map');return r.json()});JC.land=topojson.feature(w,w.objects.land)}
+function jcDates(ds){const p=ds.map(d=>{const[y,m,dd]=d.split('-');return{y,m:+m,d:+dd}});
+ const same=p.every(x=>x.y===p[0].y&&x.m===p[0].m),join=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' & '+a[a.length-1];
+ return same?join(p.map(x=>x.d))+' '+JCM[p[0].m-1]+' '+p[0].y:join(p.map(x=>x.d+' '+JCM[x.m-1]))+' '+p[p.length-1].y}
+// stamps → stops: one stop per run of dates in the same city (a later visit to the same city is a new stop)
+function jcStops(book){const ents=[];(book.pages||[]).flat().forEach(s=>(s.d||[]).forEach(d=>ents.push({c:s.c,n:s.n,d})));
+ ents.sort((a,b)=>a.d.localeCompare(b.d)||a.c.localeCompare(b.c));const seen={},out=[];
+ ents.forEach(e=>{const k=e.c+'|'+e.n+'|'+e.d;if(seen[k])return;seen[k]=1;const last=out[out.length-1];
+  if(last&&last.c===e.c&&last.n===e.n){last.dates.push(e.d);return}
+  const city=T.cities.find(x=>x.city===e.c&&x.country===e.n&&(x.dates||[]).includes(e.d))||T.cities.find(x=>x.city===e.c&&x.country===e.n);
+  if(!city||city.lat==null)return;out.push({c:e.c,n:e.n,dates:[e.d],ll:[+city.lon,+city.lat]})});
+ out.forEach((s,i)=>s.key=i+'|'+s.c+'|'+s.dates[0]);return out}
+const jcEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function jcCss(){if(document.getElementById('jcCss'))return;const st=document.createElement('style');st.id='jcCss';st.textContent=`
+#jc{position:fixed;inset:0;z-index:9998;background:var(--paper);background-image:radial-gradient(rgba(20,16,16,.09) 1.2px,transparent 1.3px);background-size:18px 18px;overflow:auto;-webkit-overflow-scrolling:touch;color:var(--k)}
+#jc .in{max-width:460px;margin:0 auto;padding:18px 16px 40px}
+#jc .top{display:flex;justify-content:space-between;align-items:center;font:12px var(--mono);letter-spacing:.18em}
+#jc .top button{background:none;border:2px solid var(--k);font:700 16px var(--mono);width:40px;height:40px}
+#jc h2{font:700 46px/.95 var(--cond);margin:10px 0 6px;letter-spacing:.01em}#jc h2 em{font-style:normal;color:var(--red)}
+#jc .sub{font:13px var(--mono);color:var(--g);margin:0 0 14px;line-height:1.5;white-space:normal;overflow:visible}
+#jc .idr{display:flex;gap:8px;margin:0 0 14px}#jc .idr input{flex:1;min-width:0;font:16px var(--mono);padding:10px;border:2px solid var(--k);background:#fff;text-transform:uppercase}
+#jc .idr button,#jc .sm{background:var(--k);color:#fff;border:0;font:700 17px var(--cond);padding:0 14px;letter-spacing:.06em;min-height:44px}
+#jc .st{background:#fff;border:2px solid var(--k);padding:10px;margin-bottom:10px}
+#jc .sh{display:flex;gap:10px;align-items:center}#jc .no{font:700 13px var(--mono);color:var(--red);width:22px;flex:none}
+#jc .ct{flex:1;min-width:0}#jc .ct b{display:block;font:700 22px/1.05 var(--cond);letter-spacing:.03em}#jc .ct small{font:11.5px var(--mono);color:var(--g)}
+#jc .md{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px}
+#jc .th{width:54px;height:54px;border-radius:50%;border:3px solid var(--red);background:#222 center/cover;position:relative;flex:none;padding:0}
+#jc .th i{position:absolute;right:-7px;bottom:-5px;background:var(--k);color:#fff;font:10px var(--mono);font-style:normal;padding:2px 5px}
+#jc .th u{position:absolute;right:-8px;top:-8px;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font:700 12px/22px var(--mono);text-decoration:none;text-align:center}
+#jc .add{display:inline-flex;align-items:center;border:2px dashed var(--k);background:none;font:600 12px var(--mono);padding:0 11px;letter-spacing:.06em;min-height:44px;position:relative}
+#jc .add input{position:absolute;inset:0;opacity:0;width:100%}
+#jc .go{display:block;width:100%;background:var(--red);color:#fff;border:0;font:700 28px var(--cond);letter-spacing:.06em;padding:14px;margin-top:14px}
+#jc .go.k{background:var(--k)}#jc .go:disabled{opacity:.45}
+#jc .note{font:11.5px var(--mono);color:var(--g);text-align:center;margin-top:10px;line-height:1.55}
+#jc .warn{background:var(--red);color:#fff;font:12.5px var(--mono);padding:10px;margin:0 0 12px;line-height:1.5}
+#jc .tr{background:#fff;border:2px solid var(--k);padding:12px}
+#jc .tr video{width:100%;max-height:44vh;background:#000;display:block}
+#jc .bar2{position:relative;overflow:hidden;height:40px;margin:12px 0 4px;background:repeating-linear-gradient(90deg,#2a1f36 0 22px,#3a2a46 22px 24px)}
+#jc .win2{position:absolute;top:-3px;bottom:-3px;border:4px solid var(--red);box-shadow:0 0 0 999px rgba(243,240,235,.55);pointer-events:none}
+#jc .bar2 input{position:absolute;inset:0;width:100%;opacity:0;margin:0}
+#jc .tt{display:flex;justify-content:space-between;font:11.5px var(--mono);color:var(--g)}#jc .tt b{color:var(--red)}
+#jc .seg2{display:flex;gap:8px;margin-top:10px}#jc .seg2 button{flex:1;border:2px solid var(--k);background:#fff;font:600 13px var(--mono);min-height:44px}#jc .seg2 button.on{background:var(--k);color:#fff}
+#jc canvas,#jc .out{width:100%;max-height:62vh;object-fit:contain;display:block;margin:6px auto 0;background:#fff;border:2px solid var(--k)}
+#jc .pg{height:12px;border:2px solid var(--k);margin:12px 0 6px;background:#fff}#jc .pg i{display:block;height:100%;width:0;background:var(--red)}
+#jc .dl{display:block;text-align:center;font:600 14px var(--mono);color:var(--k);margin-top:12px}
+`;document.head.appendChild(st)}
+function jcOpen(){jcCss();let el=document.getElementById('jc');if(!el){el=document.createElement('div');el.id='jc';document.body.appendChild(el)}
+ JC.book=JC.book||ppB;document.documentElement.style.overflow='hidden';jcSetup();gc('clip-open')}
+function jcClose(){const el=document.getElementById('jc');if(el)el.remove();document.documentElement.style.overflow='';JC.busy=false}
+function jcSetup(msg){const el=document.getElementById('jc');JC.stops=JC.book?jcStops(JC.book):[];
+ const st=JC.stops;
+ el.innerHTML=`<div class="in"><div class="top"><span>JOURNEY_CLIP.EXE</span><button type="button" id="jcX" aria-label="Close">✕</button></div>
+ <h2>MY ARIRANG<br><em>JOURNEY CLIP</em></h2><p class="sub">your stamps become a 9:16 clip for your story · add a photo or clip to any stop (optional, up to 3)</p>
+ <div class="idr"><input id="jcId" value="${jcEsc(JC.book&&JC.book.id||'')}" placeholder="ARMY-XXXXXX" autocomplete="off" autocapitalize="characters" aria-label="Passport ID"><button type="button" id="jcLoad">LOAD</button></div>
+ ${msg?`<div class="warn">${jcEsc(msg)}</div>`:''}
+ ${st.length?st.map((s,i)=>{const m=JC.media[s.key]||[];return `<div class="st"><div class="sh"><span class="no">${String(i+1).padStart(2,'0')}</span><div class="ct"><b>${jcEsc(s.c.toUpperCase())}</b><small>${jcEsc(s.n.toUpperCase())} · ${jcDates(s.dates)}${s.dates.length>1?' · '+s.dates.length+' SHOWS':''}</small></div></div>
+  <div class="md">${m.map((x,j)=>`<button type="button" class="th" data-s="${i}" data-j="${j}" style="background-image:url('${x.thumb}')" aria-label="${x.type==='v'?'Trim clip':'Photo'}"><i>${x.type==='v'?x.len.toFixed(1)+'s':'IMG'}</i><u data-rm="1">✕</u></button>`).join('')}
+  ${m.length<3?`<label class="add">+ PHOTO / CLIP<input type="file" accept="image/*,video/*" data-s="${i}"></label>`:''}</div></div>`}).join('')
+  :`<div class="warn">No stamps yet — add stamps to your passport first, or load a Passport ID.</div>`}
+ <button type="button" class="go" id="jcGo" ${st.length?'':'disabled'}>MAKE CLIP ✈</button>
+ <div class="note">your photos &amp; clips stay on your phone — nothing is uploaded<br>making the clip takes about as long as the clip · keep this screen open</div></div>`;
+ document.getElementById('jcX').onclick=jcClose;
+ document.getElementById('jcLoad').onclick=async()=>{const id=document.getElementById('jcId').value.trim().toUpperCase().replace(/^(?!ARMY-)/,'ARMY-');
+  if(!/^ARMY-[A-Z0-9]{6}$/.test(id))return jcSetup('ID looks like ARMY-XXXXXX');
+  if(ppB&&ppB.id===id){JC.book=ppB;return jcSetup()}
+  document.getElementById('jcLoad').textContent='…';try{const d=await ppPull(id);if(!d)return jcSetup('No passport found for '+id);JC.book={id,pages:d.p||[[]]};JC.media={};jcSetup();gc('clip-load-id')}catch(e){jcSetup('Could not reach the cloud — try again')}};
+ el.querySelectorAll('input[type=file]').forEach(inp=>inp.onchange=()=>{const f=inp.files&&inp.files[0];if(f)jcAddFile(JC.stops[+inp.dataset.s],f)});
+ el.querySelectorAll('.th').forEach(b=>b.onclick=e=>{const s=JC.stops[+b.dataset.s],m=JC.media[s.key],x=m[+b.dataset.j];
+  if(e.target.dataset.rm){m.splice(+b.dataset.j,1);return jcSetup()}if(x.type==='v'&&x.dur>3.05)jcTrim(s,x)});
+ document.getElementById('jcGo').onclick=jcMake}
+function jcAddFile(s,f){const url=URL.createObjectURL(f),m=JC.media[s.key]=JC.media[s.key]||[];
+ if(f.type.startsWith('image/')){const im=new Image();im.onload=()=>{m.push({type:'i',el:im,thumb:url,len:2});jcSetup()};im.onerror=()=>jcSetup('Could not open that photo');im.src=url;return}
+ if(!f.type.startsWith('video/'))return jcSetup('Please choose a photo or a video');
+ const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=url;
+ v.onloadedmetadata=()=>{const dur=v.duration||0;const x={type:'v',el:v,url,dur,start:0,len:Math.min(2.5,Math.max(.5,dur)),thumb:''};
+  const snap=()=>{try{const c=document.createElement('canvas');c.width=120;c.height=120;const k=Math.min(v.videoWidth,v.videoHeight);c.getContext('2d').drawImage(v,(v.videoWidth-k)/2,(v.videoHeight-k)/2,k,k,0,0,120,120);x.thumb=c.toDataURL('image/jpeg',.7)}catch(e){}};
+  v.onseeked=()=>{v.onseeked=null;snap();m.push(x);if(dur>3.05)jcTrim(s,x);else jcSetup()};v.currentTime=Math.min(.5,dur/2)};
+ v.onerror=()=>jcSetup('Could not open that video on this phone')}
+function jcTrim(s,x){const el=document.getElementById('jc');let len=x.dur<2?x.dur:(x.len>=2?x.len:2.5);
+ el.innerHTML=`<div class="in"><div class="top"><span>${jcEsc(s.c.toUpperCase())} · ${jcDates(s.dates)}</span><button type="button" id="jcB" aria-label="Back">‹</button></div>
+ <h2>TRIM <em>YOUR CLIP</em></h2><p class="sub">drag along the bar to pick your moment · up to 3 seconds</p>
+ <div class="tr"><video id="jcV" playsinline muted></video><div class="bar2"><div class="win2" id="jcW"></div><input type="range" id="jcR" min="0" step="0.05" aria-label="Clip start"></div>
+ <div class="tt"><span>0:00</span><b id="jcT"></b><span>${x.dur.toFixed(1)}s</span></div>
+ <div class="seg2">${[2,2.5,3].map(l=>`<button type="button" data-l="${l}">${l} s</button>`).join('')}</div></div>
+ <button type="button" class="go k" id="jcOk">SAVE ✓</button></div>`;
+ const v=document.getElementById('jcV'),r=document.getElementById('jcR'),w=document.getElementById('jcW');v.src=x.url;let st=Math.min(x.start,Math.max(0,x.dur-len));
+ const draw=()=>{r.max=Math.max(0,x.dur-len).toFixed(2);r.value=st;w.style.left=(st/x.dur*100)+'%';w.style.width=(len/x.dur*100)+'%';
+  document.getElementById('jcT').textContent=st.toFixed(1)+'s → '+(st+len).toFixed(1)+'s · '+len+' s';el.querySelectorAll('.seg2 button').forEach(b=>b.classList.toggle('on',+b.dataset.l===len))};
+ const loop=()=>{if(!document.body.contains(v))return;if(v.currentTime>st+len||v.currentTime<st-.3){v.currentTime=st}requestAnimationFrame(loop)};
+ r.oninput=()=>{st=+r.value;draw();v.currentTime=st};el.querySelectorAll('.seg2 button').forEach(b=>b.onclick=()=>{len=Math.min(+b.dataset.l,x.dur);st=Math.min(st,Math.max(0,x.dur-len));draw();v.currentTime=st});
+ v.onloadedmetadata=()=>{v.currentTime=st;v.play().catch(()=>{});loop()};draw();
+ document.getElementById('jcB').onclick=()=>{v.pause();jcSetup()};
+ document.getElementById('jcOk').onclick=()=>{v.pause();x.start=st;x.len=len;try{const c=document.createElement('canvas');c.width=120;c.height=120;const k=Math.min(v.videoWidth,v.videoHeight);c.getContext('2d').drawImage(v,(v.videoWidth-k)/2,(v.videoHeight-k)/2,k,k,0,0,120,120);x.thumb=c.toDataURL('image/jpeg',.7)}catch(e){}jcSetup()}}
+
+/* ---- the film ---- */
+function jcPlan(stops){const D=d3.geoDistance,segs=[];let t=0;const add=(type,dur,o)=>{segs.push(Object.assign({type,t0:t,dur},o));t+=dur};
+ const pts={type:'MultiPoint',coordinates:stops.map(s=>s.ll)},ovC=d3.geoCentroid(pts);let ang=0;stops.forEach(s=>ang=Math.max(ang,D(ovC,s.ll)));
+ const ovS=ang+.15>=Math.PI/2?420:Math.min(JCZ,Math.max(420,430/Math.sin(Math.max(.08,ang+.15))));
+ add('intro',2.6);add('zoom',1.4,{a:ovC,b:stops[0].ll,sa:ovS,sb:JCZ,k:0});
+ stops.forEach((s,k)=>{if(k){const ag=D(stops[k-1].ll,s.ll);add('fly',Math.min(3.2,Math.max(1.2,1+ag*1.6)),{k,ag})}
+  const m=JC.media[s.key]||[];const show=m.length?Math.max(...m.map(x=>x.type==='v'?x.len:2)):0;
+  add('arrive',(m.length?.35+show+.5:.35)+.7+.45,{k,m,show})});
+ add('zoom',1.4,{a:stops[stops.length-1].ll,b:ovC,sa:JCZ,sb:ovS,k:-1});add('sum',3.8);
+ return{segs,total:t,ovC,ovS}}
+function jcEase(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+function jcBack(t){const c=1.70158,c3=c+1;return 1+c3*Math.pow(t-1,3)+c*Math.pow(t-1,2)}
+function jcMake(){if(JC.busy)return;const stops=JC.stops;if(!stops.length)return;const el=document.getElementById('jc');
+ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){return jcSetup('This browser cannot make videos — open the page in Safari or Chrome')}
+ JC.busy=true;el.innerHTML=`<div class="in"><div class="top"><span>MAKING YOUR CLIP…</span><span id="jcP">0%</span></div><div id="jcC"></div><div class="pg"><i id="jcPg"></i></div>
+ <div class="note">keep this screen open until it’s done ✈</div></div>`;
+ jcLibs().then(()=>jcRecord(stops)).catch(e=>{JC.busy=false;jcSetup('Could not load the map — check your internet and try again')})}
+async function jcRecord(stops){gc('clip-make');const plan=jcPlan(stops),cv=document.createElement('canvas');cv.width=JCW;cv.height=JCH;document.getElementById('jcC').appendChild(cv);
+ const x=cv.getContext('2d');try{await document.fonts.load('700 40px BigSh');await document.fonts.load('20px DMMono')}catch(e){}
+ // prepare videos at their start point
+ for(const s of stops)for(const m of (JC.media[s.key]||[]))if(m.type==='v'){m.el.pause();await new Promise(r=>{const done=()=>{m.el.onseeked=null;r()};m.el.onseeked=done;m.el.currentTime=m.start;setTimeout(done,1500)})}
+ const types=['video/mp4;codecs=avc1.42E01E','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+ const mime=types.find(t=>MediaRecorder.isTypeSupported(t))||'';
+ const stream=cv.captureStream(30),rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:8e6}:{videoBitsPerSecond:8e6}),chunks=[];
+ rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ let lock=null;try{lock=await navigator.wakeLock.request('screen')}catch(e){}
+ const fin=new Promise(r=>rec.onstop=r);jcFrame(x,plan,stops,0);rec.start(250);const t0=performance.now(),played={};
+ await new Promise(res=>{const step=()=>{const t=(performance.now()-t0)/1000;
+   plan.segs.forEach(sg=>{if(sg.type==='arrive'&&sg.m.length&&t>=sg.t0+.2&&!played[sg.k]){played[sg.k]=1;sg.m.forEach(m=>{if(m.type==='v'){m.el.currentTime=m.start;m.el.play().catch(()=>{})}})}
+    if(sg.type==='arrive'&&played[sg.k]===1&&t>sg.t0+.35+sg.show){played[sg.k]=2;sg.m.forEach(m=>m.type==='v'&&m.el.pause())}});
+   jcFrame(x,plan,stops,Math.min(t,plan.total));const p=Math.min(100,Math.round(t/plan.total*100));const pe=document.getElementById('jcPg');if(!pe){res();return}
+   pe.style.width=p+'%';document.getElementById('jcP').textContent=p+'%';
+   if(t<plan.total+.3)requestAnimationFrame(step);else res()};requestAnimationFrame(step)});
+ rec.stop();await fin;try{lock&&lock.release()}catch(e){}JC.busy=false;
+ if(!document.getElementById('jc'))return;const type=(rec.mimeType||mime||'video/webm').split(';')[0];const blob=new Blob(chunks,{type});jcResult(blob,type)}
+function jcResult(blob,type){const el=document.getElementById('jc'),ext=type.includes('mp4')?'mp4':'webm',name='my-arirang-journey.'+ext,url=URL.createObjectURL(blob);
+ const inApp=/Instagram|FBAN|FBAV|Line\/|Twitter|TikTok|musical_ly|Bytedance/i.test(navigator.userAgent);gc('clip-done-'+ext);
+ el.innerHTML=`<div class="in"><div class="top"><span>YOUR CLIP IS READY ✈</span><button type="button" id="jcX" aria-label="Close">✕</button></div>
+ ${inApp?'<div class="warn">You are inside an app browser — tap ⋯ → Open in browser to save the video</div>':''}
+ <video class="out" src="${url}" controls playsinline loop autoplay muted></video>
+ <button type="button" class="go" id="jcSh">SHARE / SAVE VIDEO</button><a class="dl" href="${url}" download="${name}">⬇ download ${name}</a>
+ <button type="button" class="go k" id="jcAgain">MAKE AGAIN</button>
+ <div class="note">${(blob.size/1048576).toFixed(1)} MB · 1080×1920 · ${ext.toUpperCase()}${ext==='webm'?'<br>if an app won’t take this file, try the clip in Safari or Chrome':''}</div></div>`;
+ document.getElementById('jcX').onclick=jcClose;document.getElementById('jcAgain').onclick=()=>jcSetup();
+ document.getElementById('jcSh').onclick=async()=>{const f=new File([blob],name,{type});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});gc('clip-share-ok')}catch(e){}}else{const a=el.querySelector('.dl');a.click();gc('clip-share-dl')}}}
+// one frame at time t
+function jcFrame(x,plan,stops,t){const seg=plan.segs.find(s=>t>=s.t0&&t<s.t0+s.dur)||plan.segs[plan.segs.length-1];const u=Math.min(1,(t-seg.t0)/seg.dur);
+ let center=plan.ovC,scale=plan.ovS,plane=null,partial=null,arrK=-1;
+ const lerpLog=(a,b,e)=>Math.exp(Math.log(a)+(Math.log(b)-Math.log(a))*e);
+ if(seg.type==='zoom'){const e=jcEase(u);center=d3.geoInterpolate(seg.a,seg.b)(e);scale=lerpLog(seg.sa,seg.sb,e)}
+ else if(seg.type==='fly'){const e=jcEase(u),a=stops[seg.k-1].ll,b=stops[seg.k].ll,ip=d3.geoInterpolate(a,b);center=ip(e);
+  const mid=Math.min(JCZ,Math.max(420,620/Math.max(.05,seg.ag)));scale=lerpLog(JCZ,mid,Math.sin(Math.PI*e));partial={ip,e};plane={at:ip(e),next:ip(Math.min(1,e+.01))}}
+ else if(seg.type==='arrive'){center=stops[seg.k].ll;scale=JCZ;arrK=seg.k}
+ const pr=d3.geoOrthographic().rotate([-center[0],-center[1]]).scale(scale).translate([JCW/2,JCY]).clipAngle(90),pa=d3.geoPath(pr,x);
+ x.setTransform(1,0,0,1,0,0);x.fillStyle='#fff';x.fillRect(0,0,JCW,JCH);
+ if(scale<JCW){x.fillStyle=JCPAP;x.fillRect(0,0,JCW,JCH);x.beginPath();pa({type:'Sphere'});x.fillStyle='#fff';x.fill();x.lineWidth=6;x.strokeStyle=JCK;x.stroke()}
+ x.beginPath();pa(d3.geoGraticule10());x.lineWidth=1.2;x.strokeStyle=JCG2;x.stroke();
+ x.beginPath();pa(JC.land);x.fillStyle=JCK;x.fill();
+ // route: legs already flown (leg k = stop k-1 → stop k)
+ const legs=seg.type==='fly'?seg.k-1:seg.type==='arrive'?seg.k:(seg.type==='sum'||(seg.type==='zoom'&&seg.k===-1))?stops.length-1:0;
+ const route=[];for(let k=1;k<=legs;k++){const ip=d3.geoInterpolate(stops[k-1].ll,stops[k].ll);for(let i=0;i<=40;i++)route.push(ip(i/40))}
+ if(partial){for(let i=0;i<=40;i++){const v=i/40;if(v>partial.e)break;route.push(partial.ip(v))}route.push(partial.ip(partial.e))}
+ if(route.length>1){x.beginPath();pa({type:'LineString',coordinates:route});x.lineWidth=7;x.strokeStyle=JCRED;x.lineJoin='round';x.stroke()}
+ if(partial){const rest=[partial.ip(partial.e)];for(let i=0;i<=40;i++){const v=i/40;if(v>partial.e)rest.push(partial.ip(v))}if(rest.length>1){x.beginPath();pa({type:'LineString',coordinates:rest});x.lineWidth=5;x.setLineDash([14,12]);x.strokeStyle=JCRED;x.stroke();x.setLineDash([])}}
+ // pins: flown-to stops carry their stamp; the next stop is red; later stops white
+ const rb=Math.max(16,Math.min(46,46*scale/JCZ)),all=seg.type==='sum'||(seg.type==='zoom'&&seg.k===-1),cur=seg.type==='fly'||seg.type==='arrive'?seg.k:0;
+ stops.forEach((s,k)=>{if(k===arrK||d3.geoDistance(s.ll,center)>1.45)return;const q=pr(s.ll);if(!q)return;
+  if(all||k<cur){jcMiniStamp(x,q[0],q[1],rb,s);return}
+  const nxt=k===cur&&seg.type!=='intro';x.beginPath();x.arc(q[0],q[1],nxt?15:11,0,7);x.fillStyle=nxt?JCRED:'#fff';x.fill();x.lineWidth=5;x.strokeStyle=JCK;x.stroke()});
+ if(plane){const a=pr(plane.at),b=pr(plane.next);if(a&&b)jcPlane(x,a[0],a[1],Math.atan2(b[1]-a[1],b[0]-a[0]))}
+ if(seg.type==='arrive')jcArrive(x,seg,stops[seg.k],t-seg.t0,rb);
+ jcBands(x,plan,stops,seg,u)}
+function jcPlane(x,px,py,ang){x.save();x.translate(px,py);x.rotate(ang);x.scale(2.8,2.8);x.beginPath();
+ x.moveTo(26,0);x.quadraticCurveTo(24,-3,18,-3);x.lineTo(4,-3);x.lineTo(-6,-22);x.lineTo(-11,-22);x.lineTo(-4,-3);x.lineTo(-16,-3);x.lineTo(-21,-10);x.lineTo(-25,-10);x.lineTo(-22,0);
+ x.lineTo(-25,10);x.lineTo(-21,10);x.lineTo(-16,3);x.lineTo(-4,3);x.lineTo(-11,22);x.lineTo(-6,22);x.lineTo(4,3);x.lineTo(18,3);x.quadraticCurveTo(24,3,26,0);x.closePath();
+ x.fillStyle=JCRED;x.fill();x.lineWidth=1.6;x.strokeStyle=JCK;x.stroke();x.restore()}
+function jcT(x,t,px,font,col,X,Y,al,ls,maxW){x.font=`${font==='c'?'700 ':''}${px}px ${font==='c'?'BigSh':'DMMono'}`;x.textAlign=al||'left';try{x.letterSpacing=(ls||0)+'px'}catch(e){}
+ if(maxW){let w=x.measureText(t).width;while(w>maxW&&px>12){px-=2;x.font=`${font==='c'?'700 ':''}${px}px ${font==='c'?'BigSh':'DMMono'}`;w=x.measureText(t).width}}
+ x.fillStyle=col;x.fillText(t,X,Y);try{x.letterSpacing='0px'}catch(e){}}
+function jcStamp(x,cx,cy,r,s,rot){x.save();x.translate(cx,cy);x.rotate(rot);x.beginPath();x.arc(0,0,r,0,7);x.fillStyle='#fffdf8';x.fill();
+ x.strokeStyle=JCRED;x.lineWidth=r*.06;x.beginPath();x.arc(0,0,r*.86,0,7);x.stroke();x.lineWidth=Math.max(1,r*.022);x.beginPath();x.arc(0,0,r*.74,0,7);x.stroke();
+ if(r>80){const ring=(txt,rad)=>{x.font=`${r*.1}px DMMono`;x.fillStyle=JCRED;x.textAlign='center';const step=r*.105/rad;let a=-(txt.length-1)*step/2;for(const ch of txt){x.save();x.rotate(a);x.fillText(ch,0,-rad);x.restore();a+=step}};
+  ring('• '+s.n.toUpperCase()+' •',r*.77);x.save();x.rotate(Math.PI);ring('★ BTS · ARIRANG ★',r*.80);x.restore()}
+ jcT(x,s.c.toUpperCase(),r*.34,'c',JCRED,0,r*.1,'center',2,r*1.3);if(r>80)jcT(x,jcDates(s.dates),r*.11,'m',JCRED,0,r*.32,'center',2,r*1.2);x.restore()}
+function jcMiniStamp(x,cx,cy,r,s){jcStamp(x,cx,cy,r,s,-.12);x.beginPath();x.arc(cx,cy,r,0,7);x.lineWidth=Math.max(2,r*.09);x.strokeStyle=JCK;x.stroke()}
+function jcCover(x,img,cx,cy,r){const w=img.videoWidth||img.naturalWidth||img.width,h=img.videoHeight||img.naturalHeight||img.height;if(!w||!h)return;const k=Math.min(w,h);
+ x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();try{x.drawImage(img,(w-k)/2,(h-k)/2,k,k,cx-r,cy-r,r*2,r*2)}catch(e){}x.restore()}
+function jcTail(x,px,py,bx,by,r){const a=Math.atan2(py-by,px-bx);x.beginPath();x.moveTo(px,py);x.lineTo(bx+Math.cos(a-.25)*r,by+Math.sin(a-.25)*r);x.lineTo(bx+Math.cos(a+.25)*r,by+Math.sin(a+.25)*r);x.closePath();x.fillStyle='#fff';x.fill();x.lineWidth=5;x.strokeStyle=JCK;x.stroke()}
+const JC_FAN={1:[[0,-330,230]],2:[[-150,-330,175],[230,-230,150]],3:[[-250,-260,150],[20,-420,150],[270,-230,140]]};
+function jcArrive(x,seg,s,lt,rb){const px=JCW/2,py=JCY,MX=px+40,MY=py-300,MR=230,m=seg.m,n=m.length;let p=lt;
+ const pin=()=>{x.beginPath();x.arc(px,py,16,0,7);x.fillStyle=JCRED;x.fill();x.lineWidth=5;x.strokeStyle=JCK;x.stroke()};pin();
+ if(n){if(p<.35+seg.show){const e=jcBack(Math.min(1,p/.35));JC_FAN[n].forEach(([dx,dy,r],j)=>{const bx=px+dx*e,by=py+dy*e,rr=Math.max(1,r*e);jcTail(x,px,py,bx,by,rr);jcCover(x,m[j].el,bx,by,rr);
+     x.beginPath();x.arc(bx,by,rr,0,7);x.lineWidth=12;x.strokeStyle='#fff';x.stroke();
+     if(p>=.35){const pr=Math.min(1,(p-.35)/seg.show);x.beginPath();x.arc(bx,by,rr+16,0,7);x.lineWidth=6;x.strokeStyle=JCG2;x.stroke();x.beginPath();x.arc(bx,by,rr+16,-Math.PI/2,-Math.PI/2+Math.PI*2*pr);x.lineWidth=8;x.strokeStyle=JCRED;x.lineCap='round';x.stroke();x.lineCap='butt'}});return}
+  p-=.35+seg.show;if(p<.5){const e=jcEase(Math.min(1,p/.25));if(p<.25){JC_FAN[n].forEach(([dx,dy,r],j)=>{const bx=px+dx+(MX-px-dx)*e,by=py+dy+(MY-py-dy)*e,rr=r+(MR-r)*e;jcTail(x,px,py,bx,by,rr);jcCover(x,m[j].el,bx,by,rr);x.beginPath();x.arc(bx,by,rr,0,7);x.lineWidth=12;x.strokeStyle='#fff';x.stroke()});return}
+   const k=(p-.25)/.25,sc=1.25-.25*jcEase(k);jcTail(x,px,py,MX,MY,MR);jcStamp(x,MX,MY,MR*sc,s,-.12);x.beginPath();x.arc(MX,MY,MR*sc,0,7);x.lineWidth=12;x.strokeStyle='#fff';x.stroke();jcT(x,'THUNK!',48,'c',JCRED,MX,MY-MR-40,'center',3);return}
+  p-=.5}
+ else{if(p<.35){const sc=jcBack(p/.35);jcTail(x,px,py,MX,MY,MR*sc);jcStamp(x,MX,MY,Math.max(1,MR*sc),s,-.12);x.beginPath();x.arc(MX,MY,Math.max(1,MR*sc),0,7);x.lineWidth=12;x.strokeStyle='#fff';x.stroke();return}p-=.35}
+ if(p<.7){jcTail(x,px,py,MX,MY,MR);jcStamp(x,MX,MY,MR,s,-.12);x.beginPath();x.arc(MX,MY,MR,0,7);x.lineWidth=12;x.strokeStyle='#fff';x.stroke();x.beginPath();x.arc(MX,MY,MR+6,0,7);x.lineWidth=4;x.strokeStyle=JCK;x.stroke();if(p<.35)jcT(x,'THUNK!',48,'c',JCRED,MX,MY-MR-40,'center',3);return}
+ p-=.7;const e=jcEase(Math.min(1,p/.45)),bx=MX+(px-MX)*e,by=MY+(py-MY)*e,rr=MR+(rb-MR)*e;if(e<.9)jcTail(x,px,py,bx,by,rr);jcMiniStamp(x,bx,by,rr,s)}
+function jcBands(x,plan,stops,seg,u){const N=stops.length,P='rgba(243,240,235,.94)',id=JC.book&&JC.book.id||'';
+ const shows=stops.reduce((a,s)=>a+s.dates.length,0),cities=new Set(stops.map(s=>s.c+'|'+s.n)).size,countries=new Set(stops.map(s=>s.n)).size;
+ let km=0;for(let k=1;k<N;k++)km+=d3.geoDistance(stops[k-1].ll,stops[k].ll)*6371;
+ const top=(h,right)=>{x.fillStyle=P;x.fillRect(0,0,JCW,h);x.fillStyle=JCK;x.fillRect(0,h,JCW,5);jcT(x,'MY ARIRANG JOURNEY',30,'m',JCK,60,160,'left',6);jcT(x,right,30,'m',JCRED,1020,160,'right',4)};
+ const bot=h=>{x.fillStyle=P;x.fillRect(0,JCH-h,JCW,h);x.fillStyle=JCK;x.fillRect(0,JCH-h-5,JCW,5)};
+ const city=(lab,s,extra,right)=>{bot(350);jcT(x,lab,32,'m',JCRED,60,1630,'left',5);jcT(x,s.c.toUpperCase(),112,'c',JCK,56,1735,'left',1,right?700:960);
+  jcT(x,s.n.toUpperCase()+' · '+jcDates(s.dates)+(extra||''),30,'m',JCG,62,1785,'left',3,960);if(right)jcT(x,right,56,'c',JCRED,1020,1735,'right',2)};
+ if(seg.type==='intro'||(seg.type==='zoom'&&seg.k===0)){const h=seg.type==='intro'?600:600-410*jcEase(u);
+  x.fillStyle=P;x.fillRect(0,0,JCW,h);x.fillStyle=JCK;x.fillRect(0,h,JCW,5);jcT(x,'BTS WORLD TOUR · ARIRANG',30,'m',JCK,60,160,'left',6);jcT(x,id,30,'m',JCRED,1020,160,'right',4);
+  if(h>420){x.globalAlpha=Math.min(1,(h-420)/180);jcT(x,'MY ARIRANG',150,'c',JCK,56,350);jcT(x,'JOURNEY',150,'c',JCRED,56,500);x.globalAlpha=1}
+  if(seg.type==='intro'){bot(300);jcT(x,N+' STOP'+(N>1?'S':'')+' · '+shows+' SHOW'+(shows>1?'S':'')+' · READY FOR TAKE-OFF',30,'m',JCK,540,1720,'center',3,960)}
+  else city('FIRST SHOW',stops[0]);return}
+ if(seg.type==='fly'){top(190,'STOP '+String(seg.k+1).padStart(2,'0')+' / '+String(N).padStart(2,'0'));city('NEXT SHOW',stops[seg.k],'','+'+Math.round(seg.ag*6371).toLocaleString('en-US')+' KM');return}
+ if(seg.type==='arrive'){const s=stops[seg.k];top(190,'STOP '+String(seg.k+1).padStart(2,'0')+' / '+String(N).padStart(2,'0'));city(String(seg.k+1).padStart(2,'0'),s,s.dates.length>1?' · '+s.dates.length+' SHOWS':'');return}
+ const grow=seg.type==='sum'?1:jcEase(u),h=190+280*grow;x.fillStyle=P;x.fillRect(0,0,JCW,h);x.fillStyle=JCK;x.fillRect(0,h,JCW,5);
+ jcT(x,'MY ARIRANG JOURNEY',30,'m',JCK,60,160,'left',6);jcT(x,id,30,'m',JCRED,1020,160,'right',4);
+ if(grow>.6){x.globalAlpha=(grow-.6)/.4;[[shows,'SHOW'+(shows>1?'S':'')],[cities,cities>1?'CITIES':'CITY'],[countries,countries>1?'COUNTRIES':'COUNTRY'],[Math.round(km).toLocaleString('en-US'),'KM FLOWN']].forEach(([v,l],k)=>{const X=60+k*245;
+   x.fillStyle=k===3?JCRED:JCK;x.fillRect(X,215,225,215);jcT(x,String(v),k===3?74:104,'c',JCPAP,X+18,k===3?350:360,'left',0,195);jcT(x,l,20,'m',k===3?JCK:JCG2,X+20,405,'left',3)});x.globalAlpha=1}
+ bot(300);jcT(x,'MAKE YOURS AT',30,'m',JCK,540,1700,'center',4);jcT(x,'gwguinnie.github.io/Arirang',48,'c',JCRED,540,1770,'center',2)}
+
+{const w=document.getElementById('jcWin');if(w&&JC_ON){w.hidden=false;document.getElementById('jcOpenBtn').onclick=()=>{if(!ppB)ppInit();jcOpen()}}}
 })();
 
 </script>
