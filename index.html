@@ -1578,7 +1578,7 @@ function jcPicker(target,q){const list=jcPlaces(),qq=(q||'').trim().toLowerCase(
  return `<input class="q" id="jcQ" placeholder="type a city…" value="${jcEsc(q||'')}" autocomplete="off" aria-label="Search city">
  <div class="res">${hits.map((p,i)=>`<button type="button" data-pk="${list.indexOf(p)}">${jcEsc(p.c)} <small>· ${jcEsc(p.n)}</small></button>`).join('')||'<button type="button" disabled>no city found</button>'}
  ${target==='home'?'<button type="button" data-pk="-1"><small>no home — start at the first show</small></button>':''}</div>`}
-function jcSetup(msg){const el=document.getElementById('jc');JC.stops=JC.book?jcStops(JC.book):[];const st=JC.stops,H=JC.home,y=el.scrollTop;
+function jcSetup(msg){jcHush();const el=document.getElementById('jc');JC.stops=JC.book?jcStops(JC.book):[];const st=JC.stops,H=JC.home,y=el.scrollTop;
  const legRow=(s,i)=>{if(i===st.length-1)return H?`<div class="leg">✈ 🏠 back home</div>`:'';const a=JC.after[s.key]||{t:H?'home':'next'};const t=(!H&&a.t==='home')?'next':a.t;
   return `<div class="leg"><div class="ch">${H?`<button type="button" class="${t==='home'?'on':''}" data-af="${i}" data-v="home">🏠 home</button>`:''}<button type="button" class="${t==='next'?'on':''}" data-af="${i}" data-v="next">✈ straight on</button><button type="button" class="${t==='via'?'on':''}" data-af="${i}" data-v="via">📍 ${t==='via'&&a.c?'via '+jcEsc(a.c.c):'via…'}</button></div>
    ${JC.pick===s.key?`<div style="margin-top:6px">${jcPicker(s.key,JC.pickQ)}</div>`:''}</div>`};
@@ -1611,11 +1611,13 @@ function jcSetup(msg){const el=document.getElementById('jc');JC.stops=JC.book?jc
   if(JC.pick==='home'){JC.home=p;jcStoreSet();gc('clip-home')}else{JC.after[JC.pick]={t:'via',c:p}}JC.pick=null;JC.pickQ='';jcSetup()});
  el.querySelectorAll('#jcMode button').forEach(b=>b.onclick=()=>{JC.mode=b.dataset.m;jcStoreSet();jcSetup()});
  el.querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>{const s=st[+b.dataset.af];if(b.dataset.v==='via'){JC.pick=s.key;JC.pickQ='';jcSetup();return}JC.after[s.key]={t:b.dataset.v};if(JC.pick===s.key)JC.pick=null;jcSetup()});
- el.querySelectorAll('input[type=file]').forEach(inp=>{const go=ev=>{const f=inp.files&&inp.files[0];jcLog(ev.type+' files='+(inp.files?inp.files.length:'-')+(f?' '+f.name+' type='+f.type+' '+Math.round(f.size/1024)+'KB':''));if(!f||inp.dataset.done)return;inp.dataset.done=1;try{jcAddFile(st[+inp.dataset.s],f)}catch(e){jcLog('EXC '+e.message);jcSetup('Error: '+e.message)}};inp.addEventListener('change',go);inp.addEventListener('input',go);inp.addEventListener('click',()=>jcLog('picker open'))});
+ el.querySelectorAll('input[type=file]').forEach(inp=>{const go=ev=>{const f=inp.files&&inp.files[0];jcLog(ev.type+' files='+(inp.files?inp.files.length:'-')+(f?' '+f.name+' type='+f.type+' '+Math.round(f.size/1024)+'KB':''));if(!f||inp.dataset.done)return;inp.dataset.done=1;try{jcAddFile(st[+inp.dataset.s],f)}catch(e){jcLog('EXC '+e.message);jcSetup('Error: '+e.message)}};inp.addEventListener('change',go);inp.addEventListener('input',go);inp.addEventListener('click',()=>{jcHush();jcLog('picker open')})});
  el.querySelectorAll('.th').forEach(b=>b.onclick=e=>{const s=st[+b.dataset.s],m=JC.media[s.key],x=m[+b.dataset.j];
   if(e.target.dataset.rm){m.splice(+b.dataset.j,1);return jcSetup()}if(x.type==='v'&&x.dur>3.05)jcTrim(s,x)});
  $j('jcGo').onclick=jcMake}
 // hidden on-page holder: iPhone Safari only loads / decodes a video that is in the page and has been asked to play
+function jcHush(){if(JC.busy)return;document.querySelectorAll('#jcVids video,#jcV').forEach(v=>{try{v.muted=true;v.pause()}catch(e){}})}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)jcHush()});window.addEventListener('pagehide',jcHush);
 function jcVidBox(){let b=document.getElementById('jcVids');if(!b){b=document.createElement('div');b.id='jcVids';b.setAttribute('aria-hidden','true');b.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none;z-index:-1';document.body.appendChild(b)}return b}
 function jcAddFile(s,f){const url=URL.createObjectURL(f),m=JC.media[s.key]=JC.media[s.key]||[];if(m.length>=s.dates.length)return jcSetup();
  if(f.type.startsWith('image/')){const im=new Image();im.onload=()=>{m.push({type:'i',el:im,thumb:url,len:2});jcSetup()};im.onerror=()=>jcSetup('Could not open that photo');im.src=url;return}
@@ -1624,7 +1626,7 @@ function jcAddFile(s,f){const url=URL.createObjectURL(f),m=JC.media[s.key]=JC.me
  const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.setAttribute('muted','');v.preload='auto';v.width=2;v.height=2;jcVidBox().appendChild(v);
  let gone=false,meta=false;const fail=why=>{jcLog('fail '+(why||''));if(gone)return;gone=true;JC.loading=null;try{v.pause();v.remove()}catch(e){}jcSetup(why||'Could not open that clip — try again, or trim it shorter in Photos first')};
  const to=setTimeout(()=>fail('This clip took too long to open — try a shorter clip (trim it in Photos first)'),45000);
- const kick=()=>{jcLog('kick rs='+v.readyState+' ns='+v.networkState);try{const p=v.play();if(p&&p.then)p.then(()=>{if(!gone&&meta)v.pause()}).catch(()=>{})}catch(e){}};
+ const kick=()=>{jcLog('kick rs='+v.readyState+' ns='+v.networkState);try{const p=v.play();if(p&&p.then)p.then(()=>{if(meta&&!JC.busy)v.pause()}).catch(()=>{})}catch(e){}};
  v.onloadedmetadata=()=>{jcLog('meta dur='+v.duration+' '+v.videoWidth+'x'+v.videoHeight);if(meta)return;meta=true;clearTimeout(to);v.pause();const dur=isFinite(v.duration)?v.duration:0;if(!dur)return fail();const x={type:'v',el:v,url,dur,start:0,len:Math.min(2.5,Math.max(.5,dur)),thumb:''};
   const snap=()=>{try{const c=document.createElement('canvas');c.width=120;c.height=120;const k=Math.min(v.videoWidth,v.videoHeight);if(!k)return;c.getContext('2d').drawImage(v,(v.videoWidth-k)/2,(v.videoHeight-k)/2,k,k,0,0,120,120);x.thumb=c.toDataURL('image/jpeg',.7)}catch(e){}};
   const fin=()=>{jcLog('fin gone='+gone+' rs='+v.readyState);if(gone)return;gone=true;JC.loading=null;v.onseeked=null;v.pause();snap();m.push(x);if(dur>3.05)jcTrim(s,x);else jcSetup()};
@@ -1640,7 +1642,7 @@ function jcTrim(s,x){const el=document.getElementById('jc');let len=x.dur<2?x.du
  <div class="ch" style="margin-top:8px;justify-content:center">${[-1,-.1,.1,1].map(d=>`<button type="button" data-d="${d}">${d<0?'◀ ':''}${Math.abs(d)} s${d>0?' ▶':''}</button>`).join('')}</div>
  <div class="seg2" style="margin-top:10px">${[2,2.5,3].map(l=>`<button type="button" data-l="${l}">${l} s</button>`).join('')}</div></div>
  <button type="button" class="go k" id="jcOk">SAVE ✓</button></div>`;el.scrollTop=0;
- const v=document.getElementById('jcV'),r=document.getElementById('jcR'),w=document.getElementById('jcW');v.src=x.url;let st=Math.min(x.start,Math.max(0,x.dur-len));
+ const v=document.getElementById('jcV'),r=document.getElementById('jcR'),w=document.getElementById('jcW');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.src=x.url;let st=Math.min(x.start,Math.max(0,x.dur-len));
  const draw=()=>{r.max=Math.max(0,x.dur-len).toFixed(2);r.value=st;w.style.left=(st/x.dur*100)+'%';w.style.width=(len/x.dur*100)+'%';
   document.getElementById('jcT').textContent=jcTm(st)+' → '+jcTm(st+len)+' · '+len+' s';el.querySelectorAll('.seg2 button').forEach(b=>b.classList.toggle('on',+b.dataset.l===len))};
  const loop=()=>{if(!document.body.contains(v))return;if(v.currentTime>st+len||v.currentTime<st-.3){v.currentTime=st}requestAnimationFrame(loop)};
@@ -1700,7 +1702,7 @@ async function jcRecord(stops){gc('clip-make-'+JC.mode+(JC.home?'-home':''));con
  const plays=[];plan.segs.forEach(sg=>{if(sg.type==='arrive')sg.items.forEach(it=>{if(it.x.type==='v')plays.push({x:it.x,on:sg.t0+it.off,off:sg.t0+it.off+it.len+.1,st:0})})});
  const fin=new Promise(r=>rec.onstop=r);jcFrame(x,plan,stops,0);rec.start(250);const t0=performance.now();
  await new Promise(res=>{const step=()=>{const t=(performance.now()-t0)/1000;
-   plays.forEach(p=>{if(p.st===0&&t>=p.on-.05){p.st=1;p.x.el.currentTime=p.x.start;p.x.el.play().catch(()=>{})}else if(p.st===1&&t>p.off){p.st=2;p.x.el.pause()}});
+   plays.forEach(p=>{if(p.st===0&&t>=p.on-.05){p.st=1;p.x.el.muted=true;p.x.el.currentTime=p.x.start;p.x.el.play().catch(()=>{})}else if(p.st===1&&t>p.off){p.st=2;p.x.el.pause()}});
    jcFrame(x,plan,stops,Math.min(t,plan.total));const p=Math.min(100,Math.round(t/plan.total*100));const pe=document.getElementById('jcPg');if(!pe){res();return}
    pe.style.width=p+'%';document.getElementById('jcP').textContent=p+'%';
    if(t<plan.total+.3)requestAnimationFrame(step);else res()};requestAnimationFrame(step)});
