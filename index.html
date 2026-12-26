@@ -1451,7 +1451,7 @@ renderHero();renderStops();renderSongStats();renderAlbums();renderNews();initTic
   {const b=document.getElementById('jdshow');if(b)b.onclick=()=>{document.getElementById('jdgate').style.display='none';const m=document.getElementById('jdmsg');m.style.display='';gc('jinday-show-map');jdLoad()}}renderMap();
 
 /* ---------- MY ARIRANG JOURNEY clip (journey_clip.exe) v2 ---------- */
-const JC_ON=/[?&]clip=1\b/.test(location.search); // test flag — set true to show to everyone
+const JC_ON=true; // live for everyone (was ?clip=1 test flag)
 const JC_LIBS=['https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js','https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js','https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js'];
 const JC_LAND='https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json';
 // home / stop-over cities: name|country|lat|lon (tour cities are added on top)
