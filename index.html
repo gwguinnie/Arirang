@@ -1408,7 +1408,7 @@ function ppMsg(t){const m=$p('ppMsg');if(m)m.textContent=t}
 function ppSave(push){ppB.pages=ppB.pages.filter((p,i)=>p.length||i===ppB.pages.length-1||i<=ppCur);if(!ppB.pages.length)ppB.pages=[[]];ppB.t=Date.now();ppStoreSet();if(push)ppPush()}
 const ppPast=()=>PP_CITIES.map((c,i)=>[c,i,c.dates.filter(d=>d<=TODAY)]).filter(x=>x[2].length);
 const ppChip=d=>{const x=new Date(d+'T00:00:00');return x.toLocaleString('en',{weekday:'short'}).toUpperCase()+' '+x.getDate()+' '+x.toLocaleString('en',{month:'short'}).toUpperCase()};
-function ppFillCity(){const sel=$p('ppCity'),list=ppPast();sel.innerHTML=list.map(([c,i])=>`<option value="${i}">${c.special?'⭐ SPECIAL · '+esc(c.special)+' — '+esc(c.city)+', '+esc(c.venue):c.flag+' '+esc(c.city)+' — '+esc(c.venue)}</option>`).reverse().join('');ppFillDates()}
+function ppFillCity(){const sel=$p('ppCity'),list=ppPast().sort((p,q)=>p[2][0]<q[2][0]?-1:p[2][0]>q[2][0]?1:p[1]-q[1]);sel.innerHTML=list.map(([c,i])=>`<option value="${i}">${c.special?'⭐ SPECIAL · '+esc(c.special)+' — '+esc(c.city)+', '+esc(c.venue):c.flag+' '+esc(c.city)+' — '+esc(c.venue)}</option>`).reverse().join('');ppFillDates()}
 function ppFillDates(){const c=PP_CITIES[+$p('ppCity').value];const box=$p('ppDates');if(!c){box.innerHTML='';return}
  box.innerHTML=c.dates.filter(d=>d<=TODAY).map(d=>`<button type="button" class="ppchip" data-d="${d}">${ppChip(d)}</button>`).join('');ppAddState()}
 function ppAddState(){$p('ppAdd').disabled=!$p('ppDates').querySelector('.ppchip.on')}
