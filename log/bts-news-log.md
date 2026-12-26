@@ -1,5 +1,13 @@
 # BTS news log
 
+## 2026-12-26 (เที่ยง)
+- BTS open three sold-out nights at Jakarta's GBK today, their first group concert in Indonesia since 2017. (Periskop) https://periskop.id/musik/20261226/bts-kembali-ke-jakarta-setelah-9-tahun-konser-arirang-dimulai-hari-ini
+- Garuda Indonesia runs 39 "AIR-RIRANG" fan flights to Jakarta from 11 cities for the BTS shows, Dec 22-26. (StarNews) https://www.starnewskorea.com/music/2026/12/25/2026122518055355413
+- RM, Jin, j-hope, Jimin, V and Jung Kook fly from Incheon to Jakarta on Christmas Day for the GBK shows. (StarNews) https://www.starnewskorea.com/music/2026/12/25/2026122515220321014
+- Corrected Dec 23 airport item: "All 7 members" -> "BTS members". StarNews caption lists all 7, but detik (citing Dispatch) says six returned and SUGA reportedly went straight to Jakarta https://www.detik.com/pop/korean-wave/d-8812427/rm-hingga-v-bts-pulang-dulu-ke-korsel-suga-langsung-ke-jakarta
+- (Jakarta Dec 26 show not yet held at time of run)
+- (seen, not on site: Malaysia MOH says flu/Covid cases cannot be directly linked to KL concerts, Dec 19) https://www.thestar.com.my/news/nation/2026/12/20/ministry-flu-covid-19-infections-cant-be-linked-directly-to-concert
+
 ## 2026-12-25 (เที่ยง)
 - Jin BESTIDOL men's weekly No.1, Dec wk3, first time (StarNews) https://www.starnewskorea.com/music/2026/12/25/2026122506364114318
 - Jimin x IShowSpeed backstage video, reposted by Jimin (StarNews) https://www.starnewskorea.com/music/2026/12/25/2026122505595295176
@@ -59,10 +67,3 @@
 ## 2026-12-13 (เที่ยง)
 - KL Day 1 Bukit Jalil sold-out, first Malaysia show in 11 yrs (The Star) https://www.thestar.com.my/news/nation/2026/12/13/bts-return-sparks-a-purple-frenzy
 - Surprise 2026-12-12 KL: Look Here, Attack on Bangtan (btsboy.com / X @btschartsxdaily)
-
-## 2026-12-12 (เที่ยง)
-- Jin IdolChart Dec birthday vote No.1 + Nov donation star No.1 (StarNews) https://starnewskorea.com/music/2026/12/11/2026121108245317626
-
-## 2026-12-11 (เที่ยง)
-- Bandsintown K-pop ticket clicks +210%, BTS 55% of increase (StarNews) https://www.starnewskorea.com/en/music/2026/12/10/2026121017420773278
-
