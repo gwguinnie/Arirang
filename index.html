@@ -1475,7 +1475,7 @@ Mexico City|Mexico|19.43|-99.13;Guadalajara|Mexico|20.66|-103.35;Monterrey|Mexic
 Guatemala City|Guatemala|14.63|-90.51;San Salvador|El Salvador|13.69|-89.22;Tegucigalpa|Honduras|14.07|-87.19;San Pedro Sula|Honduras|15.50|-88.03;Managua|Nicaragua|12.11|-86.24;San José|Costa Rica|9.93|-84.09;Panama City|Panama|8.98|-79.52;Havana|Cuba|23.11|-82.37;Santo Domingo|Dominican Republic|18.49|-69.93;San Juan|Puerto Rico|18.47|-66.11;Kingston|Jamaica|18.02|-76.80;
 Bogotá|Colombia|4.71|-74.07;Medellín|Colombia|6.24|-75.58;Cali|Colombia|3.45|-76.53;Barranquilla|Colombia|10.97|-74.80;Caracas|Venezuela|10.48|-66.90;Quito|Ecuador|-0.18|-78.47;Guayaquil|Ecuador|-2.19|-79.89;Lima|Peru|-12.05|-77.04;La Paz|Bolivia|-16.49|-68.12;Santa Cruz|Bolivia|-17.81|-63.16;Santiago|Chile|-33.45|-70.67;Asunción|Paraguay|-25.26|-57.58;Montevideo|Uruguay|-34.90|-56.16;Buenos Aires|Argentina|-34.60|-58.38;Córdoba|Argentina|-31.42|-64.18;Rosario|Argentina|-32.94|-60.64;Mendoza|Argentina|-32.89|-68.83;São Paulo|Brazil|-23.55|-46.63;Rio de Janeiro|Brazil|-22.91|-43.17;Brasília|Brazil|-15.79|-47.88;Belo Horizonte|Brazil|-19.92|-43.94;Salvador|Brazil|-12.97|-38.50;Fortaleza|Brazil|-3.73|-38.52;Recife|Brazil|-8.05|-34.88;Porto Alegre|Brazil|-30.03|-51.23;Curitiba|Brazil|-25.43|-49.27;Manaus|Brazil|-3.12|-60.02;
 London|UK|51.51|-0.13;Manchester|UK|53.48|-2.24;Birmingham|UK|52.49|-1.89;Glasgow|UK|55.86|-4.25;Edinburgh|UK|55.95|-3.19;Dublin|Ireland|53.35|-6.26;Paris|France|48.86|2.35;Lyon|France|45.76|4.84;Marseille|France|43.30|5.37;Toulouse|France|43.60|1.44;Nice|France|43.70|7.27;Brussels|Belgium|50.85|4.35;Amsterdam|Netherlands|52.37|4.90;Rotterdam|Netherlands|51.92|4.48;Luxembourg|Luxembourg|49.61|6.13;Berlin|Germany|52.52|13.41;Munich|Germany|48.14|11.58;Hamburg|Germany|53.55|9.99;Frankfurt|Germany|50.11|8.68;Cologne|Germany|50.94|6.96;Düsseldorf|Germany|51.23|6.77;Stuttgart|Germany|48.78|9.18;Vienna|Austria|48.21|16.37;Zurich|Switzerland|47.38|8.54;Geneva|Switzerland|46.20|6.14;Madrid|Spain|40.42|-3.70;Barcelona|Spain|41.39|2.17;Valencia|Spain|39.47|-0.38;Seville|Spain|37.39|-5.98;Lisbon|Portugal|38.72|-9.14;Porto|Portugal|41.16|-8.63;Rome|Italy|41.90|12.50;Milan|Italy|45.46|9.19;Naples|Italy|40.85|14.27;Turin|Italy|45.07|7.69;Florence|Italy|43.77|11.26;Athens|Greece|37.98|23.73;Warsaw|Poland|52.23|21.01;Kraków|Poland|50.06|19.94;Prague|Czechia|50.08|14.44;Budapest|Hungary|47.50|19.04;Bratislava|Slovakia|48.15|17.11;Bucharest|Romania|44.43|26.10;Sofia|Bulgaria|42.70|23.32;Belgrade|Serbia|44.79|20.45;Zagreb|Croatia|45.81|15.98;Ljubljana|Slovenia|46.06|14.51;Stockholm|Sweden|59.33|18.07;Gothenburg|Sweden|57.71|11.97;Oslo|Norway|59.91|10.75;Copenhagen|Denmark|55.68|12.57;Helsinki|Finland|60.17|24.94;Reykjavik|Iceland|64.15|-21.94;Tallinn|Estonia|59.44|24.75;Riga|Latvia|56.95|24.11;Vilnius|Lithuania|54.69|25.28;Kyiv|Ukraine|50.45|30.52;Minsk|Belarus|53.90|27.56;Moscow|Russia|55.76|37.62;Saint Petersburg|Russia|59.93|30.34;Vladivostok|Russia|43.12|131.89;Tbilisi|Georgia|41.72|44.79;Yerevan|Armenia|40.18|44.51;Baku|Azerbaijan|40.41|49.87`;
-const JC={book:null,stops:[],media:{},after:{},home:null,mode:'bubble',land:null,busy:false,pick:null};
+const JC={loading:null,book:null,stops:[],media:{},after:{},home:null,mode:'bubble',land:null,busy:false,pick:null};
 const JCW=1080,JCH=1920,JCY=880,JCZ=1900,JCK='#141010',JCRED='#ee1d3e',JCPAP='#f3f0eb',JCG='#8a8580',JCG2='#d9d4cd';
 const JCM=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
 let JC_PL=null;
@@ -1526,6 +1526,7 @@ function jcCss(){if(document.getElementById('jcCss'))return;const st=document.cr
 #jc .th i{position:absolute;right:-7px;bottom:-5px;background:var(--k);color:#fff;font:10px var(--mono);font-style:normal;padding:2px 5px}
 #jc .th u{position:absolute;right:-8px;top:-8px;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font:700 12px/22px var(--mono);text-decoration:none;text-align:center}
 #jc .add{width:54px;height:54px;border-radius:50%;border:2px dashed var(--k);display:inline-flex;align-items:center;justify-content:center;font:700 20px var(--mono);position:relative;flex:none}
+#jc .ld{border-style:solid;border-color:var(--red);color:var(--red);animation:jcB 1s ease-in-out infinite}@keyframes jcB{50%{opacity:.35}}
 #jc .add input{position:absolute;inset:0;opacity:0;width:100%}
 #jc .cnt{font:11px var(--mono);color:var(--g)}
 #jc .leg{margin:6px 0 0 14px;padding:4px 0 2px 12px;border-left:3px dashed var(--red);font:11px var(--mono);color:var(--g)}
@@ -1569,7 +1570,7 @@ function jcSetup(msg){const el=document.getElementById('jc');JC.stops=JC.book?jc
  <div class="lab">3 · YOUR SHOWS</div>
  ${st.length?(H?`<div class="hm">🏠 HOME · ${jcEsc(H.c.toUpperCase())}<small>start</small></div><div class="leg">✈ to ${jcEsc(st[0].c)}</div>`:'')+st.map((s,i)=>{const m=JC.media[s.key]||[],mx=s.dates.length;return `<div class="st"><div class="sh"><span class="no">${String(i+1).padStart(2,'0')}</span><div class="ct"><b>${jcEsc(s.c.toUpperCase())}</b><small>${jcEsc(s.n.toUpperCase())} · ${jcDates(s.dates)} · ${mx} SHOW${mx>1?'S':''}</small></div></div>
   <div class="md">${m.map((x,j)=>`<button type="button" class="th" data-s="${i}" data-j="${j}" style="background-image:url('${x.thumb}')" aria-label="${x.type==='v'?'Trim clip':'Photo'}"><i>${x.type==='v'?x.len.toFixed(1)+'s':'IMG'}</i><u data-rm="1">✕</u></button>`).join('')}
-  ${m.length<mx?`<label class="add" aria-label="Add photo or clip">+<input type="file" accept="image/*,video/*" data-s="${i}"></label>`:''}<span class="cnt">${m.length} / ${mx}${m.length?'':' · stamp only'}</span></div></div>${legRow(s,i)}`}).join('')
+  ${JC.loading===s.key?'<span class="add ld" aria-label="Opening clip">…</span>':''}${m.length<mx&&JC.loading!==s.key?`<label class="add" aria-label="Add photo or clip">+<input type="file" accept="image/*,video/*" data-s="${i}"></label>`:''}<span class="cnt">${JC.loading===s.key?'opening clip…':m.length+' / '+mx+(m.length?'':' · stamp only')}</span></div></div>${legRow(s,i)}`}).join('')
   :`<div class="warn">No stamps yet — add stamps to your passport first, or load a Passport ID.</div>`}
  <button type="button" class="go" id="jcGo" ${st.length?'':'disabled'}>MAKE CLIP ✈</button>
  <div class="note">photos &amp; clips per show: up to the number of shows · none = stamp only<br>your photos &amp; clips stay on your phone — nothing is uploaded<br>making the clip takes about as long as the clip · keep this screen open</div></div>`;
@@ -1590,28 +1591,36 @@ function jcSetup(msg){const el=document.getElementById('jc');JC.stops=JC.book?jc
  el.querySelectorAll('.th').forEach(b=>b.onclick=e=>{const s=st[+b.dataset.s],m=JC.media[s.key],x=m[+b.dataset.j];
   if(e.target.dataset.rm){m.splice(+b.dataset.j,1);return jcSetup()}if(x.type==='v'&&x.dur>3.05)jcTrim(s,x)});
  $j('jcGo').onclick=jcMake}
+// hidden on-page holder: iPhone Safari only loads / decodes a video that is in the page and has been asked to play
+function jcVidBox(){let b=document.getElementById('jcVids');if(!b){b=document.createElement('div');b.id='jcVids';b.setAttribute('aria-hidden','true');b.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none;z-index:-1';document.body.appendChild(b)}return b}
 function jcAddFile(s,f){const url=URL.createObjectURL(f),m=JC.media[s.key]=JC.media[s.key]||[];if(m.length>=s.dates.length)return jcSetup();
  if(f.type.startsWith('image/')){const im=new Image();im.onload=()=>{m.push({type:'i',el:im,thumb:url,len:2});jcSetup()};im.onerror=()=>jcSetup('Could not open that photo');im.src=url;return}
- if(!f.type.startsWith('video/'))return jcSetup('Please choose a photo or a video');
- const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';
- let gone=false;const fail=why=>{if(gone)return;gone=true;jcSetup(why||'Could not open that video here — try opening this page in Safari or Chrome')};const to=setTimeout(()=>fail(),12000);
- v.onloadedmetadata=()=>{clearTimeout(to);const dur=isFinite(v.duration)?v.duration:0;if(!dur)return fail();const x={type:'v',el:v,url,dur,start:0,len:Math.min(2.5,Math.max(.5,dur)),thumb:''};
-  const snap=()=>{try{const c=document.createElement('canvas');c.width=120;c.height=120;const k=Math.min(v.videoWidth,v.videoHeight);c.getContext('2d').drawImage(v,(v.videoWidth-k)/2,(v.videoHeight-k)/2,k,k,0,0,120,120);x.thumb=c.toDataURL('image/jpeg',.7)}catch(e){}};
-  const fin=()=>{if(gone)return;gone=true;v.onseeked=null;snap();m.push(x);if(dur>3.05)jcTrim(s,x);else jcSetup()};
-  v.onseeked=fin;setTimeout(fin,3000);try{v.currentTime=Math.min(.5,dur/2)}catch(e){fin()}};
- v.onerror=()=>{clearTimeout(to);fail('This browser can’t play that video format — try Safari (iPhone) or Chrome, or use a photo')};v.src=url;try{v.load()}catch(e){}}
+ if(!f.type.startsWith('video/')&&!/\.(mov|mp4|m4v|webm|3gp)$/i.test(f.name||''))return jcSetup('Please choose a photo or a video');
+ JC.loading=s.key;jcSetup();
+ const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.setAttribute('muted','');v.preload='auto';v.width=2;v.height=2;jcVidBox().appendChild(v);
+ let gone=false,meta=false;const fail=why=>{if(gone)return;gone=true;JC.loading=null;try{v.pause();v.remove()}catch(e){}jcSetup(why||'Could not open that clip — try again, or trim it shorter in Photos first')};
+ const to=setTimeout(()=>fail('This clip took too long to open — try a shorter clip (trim it in Photos first)'),45000);
+ const kick=()=>{try{const p=v.play();if(p&&p.then)p.then(()=>{if(!gone&&meta)v.pause()}).catch(()=>{})}catch(e){}};
+ v.onloadedmetadata=()=>{if(meta)return;meta=true;clearTimeout(to);v.pause();const dur=isFinite(v.duration)?v.duration:0;if(!dur)return fail();const x={type:'v',el:v,url,dur,start:0,len:Math.min(2.5,Math.max(.5,dur)),thumb:''};
+  const snap=()=>{try{const c=document.createElement('canvas');c.width=120;c.height=120;const k=Math.min(v.videoWidth,v.videoHeight);if(!k)return;c.getContext('2d').drawImage(v,(v.videoWidth-k)/2,(v.videoHeight-k)/2,k,k,0,0,120,120);x.thumb=c.toDataURL('image/jpeg',.7)}catch(e){}};
+  const fin=()=>{if(gone)return;gone=true;JC.loading=null;v.onseeked=null;v.pause();snap();m.push(x);if(dur>3.05)jcTrim(s,x);else jcSetup()};
+  v.onseeked=fin;setTimeout(fin,4000);try{v.currentTime=Math.min(.5,dur/2)}catch(e){fin()}};
+ v.onerror=()=>{clearTimeout(to);fail('This browser can’t play that video format — try Safari (iPhone) or Chrome, or use a photo')};
+ v.src=url;try{v.load()}catch(e){}kick();setTimeout(()=>{if(!meta&&!gone)kick()},1500)}
+function jcTm(t){return t<60?t.toFixed(1)+'s':Math.floor(t/60)+':'+(t%60).toFixed(1).padStart(4,'0')}
 function jcTrim(s,x){const el=document.getElementById('jc');let len=x.dur<2?x.dur:(x.len>=2?x.len:2.5);
  el.innerHTML=`<div class="in"><div class="top"><span>${jcEsc(s.c.toUpperCase())} · ${jcDates(s.dates)}</span><button type="button" id="jcB" aria-label="Back">‹</button></div>
- <h2>TRIM <em>YOUR CLIP</em></h2><p class="sub">drag along the bar to pick your moment · up to 3 seconds</p>
+ <h2>TRIM <em>YOUR CLIP</em></h2><p class="sub">drag along the bar to pick your moment, fine-tune with the buttons · up to 3 seconds</p>
  <div class="tr"><video id="jcV" playsinline muted></video><div class="bar2"><div class="win2" id="jcW"></div><input type="range" id="jcR" min="0" step="0.05" aria-label="Clip start"></div>
- <div class="tt"><span>0:00</span><b id="jcT"></b><span>${x.dur.toFixed(1)}s</span></div>
+ <div class="tt"><span>0:00</span><b id="jcT"></b><span>${jcTm(x.dur)}</span></div>
+ <div class="ch" style="margin-top:8px;justify-content:center">${[-1,-.1,.1,1].map(d=>`<button type="button" data-d="${d}">${d<0?'◀ ':''}${Math.abs(d)} s${d>0?' ▶':''}</button>`).join('')}</div>
  <div class="seg2" style="margin-top:10px">${[2,2.5,3].map(l=>`<button type="button" data-l="${l}">${l} s</button>`).join('')}</div></div>
  <button type="button" class="go k" id="jcOk">SAVE ✓</button></div>`;el.scrollTop=0;
  const v=document.getElementById('jcV'),r=document.getElementById('jcR'),w=document.getElementById('jcW');v.src=x.url;let st=Math.min(x.start,Math.max(0,x.dur-len));
  const draw=()=>{r.max=Math.max(0,x.dur-len).toFixed(2);r.value=st;w.style.left=(st/x.dur*100)+'%';w.style.width=(len/x.dur*100)+'%';
-  document.getElementById('jcT').textContent=st.toFixed(1)+'s → '+(st+len).toFixed(1)+'s · '+len+' s';el.querySelectorAll('.seg2 button').forEach(b=>b.classList.toggle('on',+b.dataset.l===len))};
+  document.getElementById('jcT').textContent=jcTm(st)+' → '+jcTm(st+len)+' · '+len+' s';el.querySelectorAll('.seg2 button').forEach(b=>b.classList.toggle('on',+b.dataset.l===len))};
  const loop=()=>{if(!document.body.contains(v))return;if(v.currentTime>st+len||v.currentTime<st-.3){v.currentTime=st}requestAnimationFrame(loop)};
- r.oninput=()=>{st=+r.value;draw();v.currentTime=st};el.querySelectorAll('.seg2 button').forEach(b=>b.onclick=()=>{len=Math.min(+b.dataset.l,x.dur);st=Math.min(st,Math.max(0,x.dur-len));draw();v.currentTime=st});
+ r.oninput=()=>{st=+r.value;draw();v.currentTime=st};el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{st=Math.max(0,Math.min(x.dur-len,st+ +b.dataset.d));draw();v.currentTime=st});el.querySelectorAll('.seg2 button').forEach(b=>b.onclick=()=>{len=Math.min(+b.dataset.l,x.dur);st=Math.min(st,Math.max(0,x.dur-len));draw();v.currentTime=st});
  v.onloadedmetadata=()=>{v.currentTime=st;v.play().catch(()=>{});loop()};draw();
  document.getElementById('jcB').onclick=()=>{v.pause();jcSetup()};
  document.getElementById('jcOk').onclick=()=>{v.pause();x.start=st;x.len=len;try{const c=document.createElement('canvas');c.width=120;c.height=120;const k=Math.min(v.videoWidth,v.videoHeight);c.getContext('2d').drawImage(v,(v.videoWidth-k)/2,(v.videoHeight-k)/2,k,k,0,0,120,120);x.thumb=c.toDataURL('image/jpeg',.7)}catch(e){}jcSetup()}}
