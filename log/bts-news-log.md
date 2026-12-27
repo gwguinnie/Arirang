@@ -1,5 +1,11 @@
 # BTS news log
 
+## 2026-12-27 (เที่ยง)
+- Surprise 2026-12-26 Jakarta: If I Ruled the World, Save Me (ANTARA + CNBC Indonesia) https://mataram.antaranews.com/berita/590984/if-i-ruled-the-world-dan-save-me-jadi-lagu-kejutan-bts-hari-ke-1
+- Jakarta night 1 member comments: Jin loudest cheers in Asia, V apology for the long wait (CNBC Indonesia) https://www.cnbcindonesia.com/lifestyle/20261227105939-33-797483/konser-bts-hari-pertama-pecah-member-puji-army-hingga-nasi-goreng
+- Tourism Ministry forecast: 30,700 foreign visitors, $103M-$152M spending (Latin Times) https://www.latintimes.com/bts-returns-indonesia-after-nine-years-army-packs-jakarta-first-three-shows-603471
+- (Jakarta Dec 27 show not yet held at time of run)
+
 ## 2026-12-26 (เที่ยง)
 - BTS open three sold-out nights at Jakarta's GBK today, their first group concert in Indonesia since 2017. (Periskop) https://periskop.id/musik/20261226/bts-kembali-ke-jakarta-setelah-9-tahun-konser-arirang-dimulai-hari-ini
 - Garuda Indonesia runs 39 "AIR-RIRANG" fan flights to Jakarta from 11 cities for the BTS shows, Dec 22-26. (StarNews) https://www.starnewskorea.com/music/2026/12/25/2026122518055355413
@@ -63,7 +69,3 @@
 - Japan 2027 +9 shows: Sapporo Dome Mar 27-28, Tokyo National Stadium Apr 8/10/11/24/25/27/28 (Time Out Tokyo / Newspim) https://www.timeout.com/tokyo/news/bts-announces-additional-japan-tour-dates-for-2027-121426
 - KL 180,000+ over 2 nights, night 1 92,000 beats Coldplay record (The Star) https://thestar.com.my/news/nation/2026/12/14/bts-reigns-supreme-on-year-end-touring-chart
 - Pollstar 2026 year-end worldwide touring No.1, $771.46M (The Star) same URL
-
-## 2026-12-13 (เที่ยง)
-- KL Day 1 Bukit Jalil sold-out, first Malaysia show in 11 yrs (The Star) https://www.thestar.com.my/news/nation/2026/12/13/bts-return-sparks-a-purple-frenzy
-- Surprise 2026-12-12 KL: Look Here, Attack on Bangtan (btsboy.com / X @btschartsxdaily)
