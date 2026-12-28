@@ -1,5 +1,16 @@
 # BTS news log
 
+## 2026-12-28 (เที่ยง)
+- Surprise 2026-12-27 Jakarta: ON, Yet To Come (ANTARA; also Republika, Tempo headlines) https://kepri.antaranews.com/berita/278492/konser-bts-jakarta-hari-kedua-on-dan-yet-to-come-jadi-lagu-kejutan
+- Jung Kook is the first K-pop soloist, and fastest Asian artist, to reach 12 billion Spotify streams. (StarNews) https://www.starnewskorea.com/en/music/2026/12/28/2026122807235287920
+- Jung Kook tops 1 billion Melon streams, the first BTS member to do so solo, and joins its Bronze Club. (Top Star News) https://www.topstarnews.net/news/articleView.html?idxno=16311525
+- Jakarta police detain four suspects over BTS ticket scams, with reported losses of about Rp1.8 billion. (ANTARA News) https://www.antaranews.com/berita/5939405/polda-metro-jaya-tahan-empat-tersangka-penipuan-tiket-konser-bts
+- Jin wins Idol Chart's poll on the star fans most want to spend Christmas with, taking 72% of votes. (StarNews) https://www.starnewskorea.com/music/2026/12/28/2026122808285669289
+- Fans mark V's Dec 30 birthday in Jakarta with 5 wrapped buses, 43 LED billboards and hot air balloons. (StarNews) https://www.starnewskorea.com/music/2026/12/27/2026122707181035493
+- Jung Kook's GOLDEN passes 3.1 million copies on Circle and spends 159 weeks on Spotify's global album chart. (StarNews) https://www.starnewskorea.com/en/music/2026/12/27/2026122708190246005
+- (Jakarta Dec 29 show not yet held at time of run)
+- (seen, not on site: Jimin Jakarta night 1 outfit, StarNews Dec 27)
+
 ## 2026-12-27 (เที่ยง)
 - Surprise 2026-12-26 Jakarta: If I Ruled the World, Save Me (ANTARA + CNBC Indonesia) https://mataram.antaranews.com/berita/590984/if-i-ruled-the-world-dan-save-me-jadi-lagu-kejutan-bts-hari-ke-1
 - Jakarta night 1 member comments: Jin loudest cheers in Asia, V apology for the long wait (CNBC Indonesia) https://www.cnbcindonesia.com/lifestyle/20261227105939-33-797483/konser-bts-hari-pertama-pecah-member-puji-army-hingga-nasi-goreng
