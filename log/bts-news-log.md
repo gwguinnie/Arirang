@@ -1,5 +1,13 @@
 # BTS news log
 
+## 2026-12-29 (เที่ยง)
+- Indonesia monitors 87 radio frequencies to keep BTS' final Jakarta show and its live broadcast clear tonight. (ANTARA News) https://en.antaranews.com/news/451802/ministry-monitors-87-radio-frequencies-for-bts-concert-in-jakarta
+- Prosecutors question HYBE chairman Bang Si-hyuk over alleged fraudulent trading before its 2020 IPO. (The Korea Times) https://www.koreatimes.co.kr/southkorea/law-crime/20261228/hybe-chairman-questioned-by-prosecutors-over-alleged-fraudulent-trading
+- V passes 23 million Spotify followers, a record for a K-pop solo artist. (StarNews) https://www.starnewskorea.com/en/music/2026/12/28/2026122807030671814
+- (Jakarta Dec 29 show not yet held at time of run)
+- (seen, not on site: Jungkook and V at Monas, Dec 27. Disputed: governor says BTS visited, Monas manager denies it and calls the photos edited or AI) https://asiadaily.org/news/24160
+- (seen, not on site: six cloud-seeding sorties for the Dec 26-27 shows) https://en.antaranews.com/news/451808/jakarta-conducts-six-weather-modification-sorties-for-bts-concerts
+
 ## 2026-12-28 (เที่ยง)
 - Surprise 2026-12-27 Jakarta: ON, Yet To Come (ANTARA; also Republika, Tempo headlines) https://kepri.antaranews.com/berita/278492/konser-bts-jakarta-hari-kedua-on-dan-yet-to-come-jadi-lagu-kejutan
 - Jung Kook is the first K-pop soloist, and fastest Asian artist, to reach 12 billion Spotify streams. (StarNews) https://www.starnewskorea.com/en/music/2026/12/28/2026122807235287920
@@ -75,8 +83,3 @@
 ## 2026-12-16 (เที่ยง)
 - JK x CODE KUNST 'Love Is Blind' Billboard Digital Song Sales No.1, Global 200 No.34 (StarNews) https://www.starnewskorea.com/en/music/2026/12/16/2026121611374690326
 - Billboard 25 Best K-Pop Songs 2026: 'Body to Body' No.1 (StarNews) https://www.starnewskorea.com/en/music/2026/12/15/2026121515423069676
-
-## 2026-12-15 (เที่ยง)
-- Japan 2027 +9 shows: Sapporo Dome Mar 27-28, Tokyo National Stadium Apr 8/10/11/24/25/27/28 (Time Out Tokyo / Newspim) https://www.timeout.com/tokyo/news/bts-announces-additional-japan-tour-dates-for-2027-121426
-- KL 180,000+ over 2 nights, night 1 92,000 beats Coldplay record (The Star) https://thestar.com.my/news/nation/2026/12/14/bts-reigns-supreme-on-year-end-touring-chart
-- Pollstar 2026 year-end worldwide touring No.1, $771.46M (The Star) same URL
