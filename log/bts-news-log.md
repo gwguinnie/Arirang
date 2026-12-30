@@ -1,5 +1,17 @@
 # BTS news log
 
+## 2026-12-30 (เที่ยง)
+- Surprise 2026-12-29 Jakarta: Blue & Grey, BTS Cypher 4 (Medcom + Harian Jogja) https://leisure.harianjogja.com/r-1284290/konser-bts-jakarta-ditutup-manis-v-dapat-kejutan-ulang-tahun
+- BTS pledge to return to Jakarta as the 2026 leg ends; the tour resumes in Melbourne on Feb 10, 2027. (ANTARA News) https://en.antaranews.com/news/451976/bts-pledges-to-return-to-jakarta-after-fans-rousing-welcome
+- V turns 31 today, with fan-run birthday displays in Seoul, Jakarta, China, Singapore and Uzbekistan. (KtN) https://www.k-trendynews.com/news/articleView.html?idxno=208452
+- Jakarta night 3 surprises: "Blue & Grey" (2020), written by V, and "BTS Cypher 4" (2016) close out 2026. (Medcom) https://www.medcom.id/hiburan/konserphoria/ybJdw5aK-daftar-lagu-kejutan-bts-di-konser-jakarta-2026-dari-hari-pertama-hingga-ketiga
+- GBK and cinema crowds sing happy birthday to V in Korean, English and Indonesian on the eve of his birthday. (ANTARA News) https://www.antaranews.com/berita/5942348/army-nyanyikan-ultah-v-dalam-tiga-bahasa-di-konser-bts-hari-ke-3
+- The final Jakarta show airs live on about 2,800 cinema screens; fans there sing Indonesia's national anthem. (ANTARA News) https://en.antaranews.com/news/451961/bts-fans-sing-indonesia-raya-at-jakarta-concert-cinema-shows
+- BIGHIT MUSIC says fines are final for some malicious posters and vows legal action over stalking on tour. (Top Star News) https://global.topstarnews.net/en/articleView.html?idxno=16312008
+- After BTS' Busan shows, Korea advises hotels to pay 200% if they cancel event bookings without good cause. (The Korea Times) https://www.koreatimes.co.kr/southkorea/20261228/hotels-advised-to-pay-double-compensation-for-unilateral-cancellations
+- (Billboard 200 chart dated Jan 2: no report found at time of run)
+- (seen, not on site: Korea Herald Dec 30 on JK 12B Spotify streams and V 23M followers, both already reported Dec 28-29) https://www.koreaherald.com/article/10983810
+
 ## 2026-12-29 (เที่ยง)
 - Indonesia monitors 87 radio frequencies to keep BTS' final Jakarta show and its live broadcast clear tonight. (ANTARA News) https://en.antaranews.com/news/451802/ministry-monitors-87-radio-frequencies-for-bts-concert-in-jakarta
 - Prosecutors question HYBE chairman Bang Si-hyuk over alleged fraudulent trading before its 2020 IPO. (The Korea Times) https://www.koreatimes.co.kr/southkorea/law-crime/20261228/hybe-chairman-questioned-by-prosecutors-over-alleged-fraudulent-trading
@@ -79,7 +91,3 @@
 
 ## 2026-12-17 (เที่ยง)
 - JK x CODE KUNST 'Love Is Blind' Melon weekly popularity award No.1, Dec wk2 (StarNews) https://www.starnewskorea.com/en/music/2026/12/16/2026121607200090306
-
-## 2026-12-16 (เที่ยง)
-- JK x CODE KUNST 'Love Is Blind' Billboard Digital Song Sales No.1, Global 200 No.34 (StarNews) https://www.starnewskorea.com/en/music/2026/12/16/2026121611374690326
-- Billboard 25 Best K-Pop Songs 2026: 'Body to Body' No.1 (StarNews) https://www.starnewskorea.com/en/music/2026/12/15/2026121515423069676
