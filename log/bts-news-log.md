@@ -1,5 +1,17 @@
 # BTS news log
 
+## 2026-12-31 (เที่ยง)
+- BTS close 2026 with 4.83 million fans at 77 sold-out shows in 30 cities; 20 more dates follow in 2027. (Korea JoongAng Daily) https://www.koreajoongangdaily.com/entertainment/bts-draws-nearly-5-million-fans-to-77-shows-during-2026-leg-of-arirang-world-tour/13048933
+- Jung Kook's "Love Is Blind" with CODE KUNST tops Melon's weekly popularity award for a third straight week. (StarNews) https://www.starnewskorea.com/music/2026/12/31/2026123106541441648
+- SUGA returns to Korea via Incheon on Dec 31, a day after the other six members flew in from Jakarta. (Nate News) https://m.news.nate.com/view/20261231n01407
+- ARIRANG spends a 40th straight week on the Billboard 200, at No. 82 on the chart dated Jan 2, 2027. (Top Star News) https://global.topstarnews.net/en/articleView.html?idxno=16313686
+- ARIRANG places No. 2 on Oricon's 2026 year-end combined albums ranking, the best yet by an overseas act. (Top Star News) https://global.topstarnews.net/en/articleView.html?idxno=16313686
+- V marks his birthday with a childhood photo on Instagram, captioned simply "2026.12.30." (Top Star News) https://global.topstarnews.net/en/articleView.html?idxno=16313727
+- Jakarta police now hold six suspects over BTS ticket scams; 227 victims report losses of about Rp3.33 billion. (ANTARA News) https://jogja.antaranews.com/berita/878039/enam-tersangka-ditahan-kerugian-penipuan-tiket-bts-capai-rp333-m
+- (no new shows since Dec 29; next is Melbourne, Feb 10, 2027; data.js unchanged)
+- (Oricon ranking rests on Top Star News alone)
+- (seen, not on site: Koreaboo dating-rumor and airport-reporter items)
+
 ## 2026-12-30 (เที่ยง)
 - Surprise 2026-12-29 Jakarta: Blue & Grey, BTS Cypher 4 (Medcom + Harian Jogja) https://leisure.harianjogja.com/r-1284290/konser-bts-jakarta-ditutup-manis-v-dapat-kejutan-ulang-tahun
 - BTS pledge to return to Jakarta as the 2026 leg ends; the tour resumes in Melbourne on Feb 10, 2027. (ANTARA News) https://en.antaranews.com/news/451976/bts-pledges-to-return-to-jakarta-after-fans-rousing-welcome
