@@ -1,5 +1,11 @@
 # BTS news log
 
+## 2027-01-01 (เที่ยง)
+- All seven members welcome 2027 in a midnight YouTube video, promising fans "many more memories together." (The Korea Herald) https://www.koreaherald.com/article/10985959
+- Jin places second among male idols in Star Ranking's final fan vote of 2026, with 13,545 votes. (StarNews) https://www.starnewskorea.com/music/2026/12/31/2026123113530089255
+- (no new shows; next is Melbourne, Feb 10, 2027; data.js unchanged)
+- (seen, not on site: Variety Dec 31 on 77 sellouts, already reported Dec 31; StarNews Jan 1 on Billboard/Pollstar year-end No. 1s, already reported in Dec; Korea Herald Dec 29 on V in a top 100 faces list, outside the 24h window)
+
 ## 2026-12-31 (เที่ยง)
 - BTS close 2026 with 4.83 million fans at 77 sold-out shows in 30 cities; 20 more dates follow in 2027. (Korea JoongAng Daily) https://www.koreajoongangdaily.com/entertainment/bts-draws-nearly-5-million-fans-to-77-shows-during-2026-leg-of-arirang-world-tour/13048933
 - Jung Kook's "Love Is Blind" with CODE KUNST tops Melon's weekly popularity award for a third straight week. (StarNews) https://www.starnewskorea.com/music/2026/12/31/2026123106541441648
@@ -96,10 +102,3 @@
 - NME 50 Best Albums 2026: ARIRANG No.34; Google top trending comeback 2026 (StarNews) https://starnewskorea.com/en/music/2026/12/19/2026121907314946707
 - ARMY Madang at Jewel Changi Airport, Singapore (JoongAng Daily) https://www.koreajoongangdaily.com/entertainment/btss-army-madang-lands-at-singapores-changi-airport-for-three-days-of-festivities/13029528
 - (seen, not reported: Jimin 100M won scholarship donation, Soompi Dec 16)
-
-## 2026-12-18 (เที่ยง)
-- Singapore Day 1 sold-out opener, Singlish banter (Bandwagon) https://www.bandwagon.asia/articles/bts-make-a-triumphant-singapore-return-with-singlish-surprise-songs-plenty-of-swagger-gig-report
-- Surprise 2026-12-17 Singapore: Let Me Know, I'm Fine (Bandwagon / CNA via KhanList)
-
-## 2026-12-17 (เที่ยง)
-- JK x CODE KUNST 'Love Is Blind' Melon weekly popularity award No.1, Dec wk2 (StarNews) https://www.starnewskorea.com/en/music/2026/12/16/2026121607200090306
