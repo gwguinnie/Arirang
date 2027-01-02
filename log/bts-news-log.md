@@ -1,5 +1,13 @@
 # BTS news log
 
+## 2027-01-02 (เที่ยง)
+- Jung Kook becomes the first Asian solo artist with six songs past 2 million Shazams each, led by "Seven." (StarNews) https://www.starnewskorea.com/music/2027/01/02/2027010207503137953
+- Jin tops BESTIDOL's weekly men's vote for a second straight week, with 81,318 votes for Dec 21-27. (StarNews) https://www.starnewskorea.com/music/2027/01/02/2027010207463667725
+- Jimin posts a New Year letter on Weverse, thanking ARMY for 2026 and promising better stages and songs. (StarNews) https://www.starnewskorea.com/music/2027/01/02/2027010207410938808
+- (no new shows; next is Melbourne, Feb 10, 2027; data.js unchanged)
+- (all three items rest on StarNews alone)
+- (seen, not on site: StarNews Jan 2 roundup of V birthday fan events worldwide, birthday displays already reported Dec 30) https://www.starnewskorea.com/music/2027/01/02/2027010207541410099
+
 ## 2027-01-01 (เที่ยง)
 - All seven members welcome 2027 in a midnight YouTube video, promising fans "many more memories together." (The Korea Herald) https://www.koreaherald.com/article/10985959
 - Jin places second among male idols in Star Ranking's final fan vote of 2026, with 13,545 votes. (StarNews) https://www.starnewskorea.com/music/2026/12/31/2026123113530089255
@@ -98,7 +106,3 @@
 - BTS joint condolence statement for Jacky Liang, all 7 on Instagram (Korea Herald / AFP) https://www.koreaherald.com/article/10974838
 - (Singapore Dec 19 surprise songs not yet confirmed)
 
-## 2026-12-19 (เที่ยง)
-- NME 50 Best Albums 2026: ARIRANG No.34; Google top trending comeback 2026 (StarNews) https://starnewskorea.com/en/music/2026/12/19/2026121907314946707
-- ARMY Madang at Jewel Changi Airport, Singapore (JoongAng Daily) https://www.koreajoongangdaily.com/entertainment/btss-army-madang-lands-at-singapores-changi-airport-for-three-days-of-festivities/13029528
-- (seen, not reported: Jimin 100M won scholarship donation, Soompi Dec 16)
